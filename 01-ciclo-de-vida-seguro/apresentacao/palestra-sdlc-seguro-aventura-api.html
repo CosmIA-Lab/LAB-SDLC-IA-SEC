@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missão Endpoint · uma aventura de desenvolvimento seguro</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12141b; --surface:#1b1e28; --line:#2c3040; --fg:#e7e9f0; --dim:#979db0;
+  --accent:#8b98ff; --accent-soft:#252a4a; --ok:#5fd18e; --ok-soft:#173326; --no:#ff8a80; --no-soft:#3a1c1b; --warn:#f2b84b;
+  --f-display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#07080b;color:var(--fg);font-family:var(--f-body);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;background:var(--bg);transform-origin:0 0;overflow:hidden}
+
+/* Barra superior: missão, escudos e placar */
+#hud{position:absolute;left:48px;right:48px;top:22px;height:52px;display:flex;align-items:center;gap:18px}
+#hud .mission{font-family:var(--f-mono);font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#hud .mission b{color:var(--accent);font-weight:600}
+#hud .sp{flex:1}
+#shields{display:flex;gap:8px}
+#shields svg{width:34px;height:38px}
+#shields .sh{fill:none;stroke:#444a60;stroke-width:5}
+#shields .safe .sh{fill:var(--ok);stroke:var(--ok)}
+#shields .skip .sh{fill:var(--no-soft);stroke:var(--no)}
+#shields .crack{display:none;stroke:var(--no);stroke-width:5;fill:none;stroke-linecap:round}
+#shields .skip .crack{display:block}
+.stat{font-family:var(--f-mono);font-size:16px;font-weight:600;border:1.5px solid var(--line);border-radius:8px;padding:7px 14px;background:var(--surface);white-space:nowrap}
+.stat b{font-size:20px;margin-left:6px}
+.stat.debt b{color:var(--no)}
+
+/* Mapa da jornada */
+#map{position:absolute;left:48px;right:48px;top:84px;height:214px}
+#map svg{width:100%;height:100%}
+#map text{font-family:var(--f-body);fill:var(--dim);font-size:19px;font-weight:700}
+#map .road{fill:none;stroke:#3a3f55;stroke-width:10;stroke-linecap:round;stroke-dasharray:2 20}
+.node circle{fill:var(--surface);stroke:#444a60;stroke-width:3}
+#map .node .num{font-family:var(--f-mono);font-size:18px;font-weight:600;fill:var(--dim)}
+.node.cur circle{stroke:var(--accent);stroke-width:4}
+#map .node.cur text{fill:var(--fg)}
+#map .node.safe circle{fill:var(--ok);stroke:var(--ok)} #map .node.safe .num{fill:#0c1a12}
+#map .node.skip circle{fill:var(--no);stroke:var(--no)} #map .node.skip .num{fill:#2a0f0d}
+#hero{transition:transform .9s cubic-bezier(.5,0,.3,1)}
+@media (prefers-reduced-motion:reduce){#hero{transition:none}}
+
+/* Cena da fase */
+#scene{position:absolute;left:48px;right:48px;top:306px;height:372px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:26px 34px;overflow:hidden}
+.scene{display:none;height:100%;flex-direction:column;justify-content:center;gap:14px}
+.scene.on{display:flex}
+.r{opacity:0;transition:opacity .35s ease}
+.r.on{opacity:1}
+.label{font-family:var(--f-mono);font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.title{font-family:var(--f-display);font-weight:700;font-size:64px;line-height:1.05;letter-spacing:-.01em}
+.cast{display:flex;gap:38px;margin-top:10px}
+.cast div{display:flex;align-items:center;gap:14px;font-size:21px;color:var(--dim);line-height:1.25}
+.cast b{display:block;color:var(--fg);font-size:24px}
+.cast svg{width:74px;height:74px;flex:none}
+.ans{display:grid;gap:12px}
+.ans .a{display:flex;align-items:center;border-radius:10px;padding:14px 22px;font-size:27px;font-weight:700;border:1.5px solid var(--line);background:var(--bg)}
+.ans .a span{font-family:var(--f-mono);font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-left:auto;white-space:nowrap;opacity:.8}
+.a.no{border-color:var(--no);background:var(--no-soft);color:var(--no)}
+.a.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.a.mid{border-color:var(--warn);color:var(--warn)}
+.gain{font-size:24px;color:var(--ok);font-weight:700}
+.gain i{font-style:normal;font-family:var(--f-mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-right:12px}
+.scene svg.dia{width:100%;height:100%}
+.dia text{font-family:var(--f-body);fill:var(--fg)}
+.dia .n{font-size:25px;font-weight:700}
+.dia .d{font-size:19px;fill:var(--dim)}
+.dia .m{font-family:var(--f-mono);font-size:15px;letter-spacing:.12em;fill:var(--dim)}
+.dia .box{fill:var(--bg);stroke:#444a60;stroke-width:1.5}
+.dia .bno{fill:var(--no-soft);stroke:var(--no);stroke-width:1.5} .dia .tno{fill:var(--no)}
+.dia .bok{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.5} .dia .tok{fill:var(--ok)}
+.dia .ar{stroke:var(--dim);stroke-width:2;fill:none}
+.code{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:14px 22px}
+.code .lab{font-family:var(--f-mono);font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;color:var(--dim)}
+.code pre{font-family:var(--f-mono);font-size:25px;line-height:1.45;white-space:pre}
+.code.good{border-color:var(--ok);background:var(--ok-soft)} .code.good .lab{color:var(--ok)}
+.code.bad.hit{border-color:var(--no);background:var(--no-soft)} .code.bad.hit .lab{color:var(--no)}
+.qa{display:grid;grid-template-columns:1fr 60px 400px;gap:12px 0;align-items:center}
+.qa .q{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:16px 24px;font-size:27px;font-weight:700}
+.qa .to{text-align:center;font-size:30px;color:var(--dim)}
+.qa .ra{background:var(--ok-soft);border:1.5px solid var(--ok);color:var(--ok);border-radius:10px;padding:16px 24px;font-size:27px;font-weight:700;text-align:center}
+.events{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;height:100%}
+.ev{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.ev .src{font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);line-height:1.4}
+.ev h2{font-family:var(--f-display);font-weight:700;font-size:25px;line-height:1.12}
+.ev p{font-size:18px;color:var(--dim);line-height:1.3}
+.ev .res{margin-top:auto;font-family:var(--f-display);font-weight:700;font-size:28px}
+.ev.safe{border-color:var(--ok);background:var(--ok-soft)} .ev.safe .res{color:var(--ok)}
+.ev.skip{border-color:var(--no);background:var(--no-soft)} .ev.skip .res{color:var(--no)}
+.bars{display:grid;gap:16px}
+.bar .lab{font-size:23px;font-weight:700;margin-bottom:6px;display:flex;gap:14px;align-items:baseline}
+.bar .lab span{font-family:var(--f-mono);font-size:17px;font-weight:500;color:var(--dim)}
+.bar .track{display:flex;height:42px}
+.bar .seg{height:100%;transition:width .6s ease}
+.bar .seg.b{background:var(--ok)} .bar .seg.a{background:var(--no)}
+.fine{font-size:15px;color:var(--dim)}
+.acts{display:grid;gap:12px}
+.act{display:flex;gap:24px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:14px 26px}
+.act .num{font-family:var(--f-display);font-weight:700;font-size:50px;color:var(--accent);width:56px;flex:none;line-height:1}
+.act h2{font-family:var(--f-display);font-weight:600;font-size:28px;line-height:1.15}
+.act p{font-size:20px;color:var(--dim);margin-top:2px}
+#timer{position:absolute;right:26px;top:22px;width:92px;height:92px;border-radius:50%;border:3px solid #444a60;display:none;place-items:center;font-family:var(--f-display);font-weight:700;font-size:36px;color:var(--dim);background:var(--bg);cursor:pointer}
+#timer.show{display:grid}
+#timer.run{border-color:var(--accent);color:var(--accent)}
+#timer.end{border-color:var(--no);color:var(--no);font-size:22px}
+#timer small{position:absolute;bottom:-22px;font-family:var(--f-mono);font-size:12px;font-weight:500;color:var(--dim);white-space:nowrap}
+
+/* Caixa de diálogo */
+#dlg{position:absolute;left:48px;right:48px;bottom:26px;height:176px;background:var(--surface);border:2px solid var(--line);border-radius:16px;display:flex;align-items:center;gap:26px;padding:0 30px 0 22px}
+#dlg.duda{border-color:var(--accent)} #dlg.sec{border-color:var(--ok)} #dlg.prz{border-color:var(--warn)} #dlg.inv,#dlg.ins{border-color:var(--no)}
+#face{width:136px;height:136px;flex:none;border-radius:14px;background:var(--bg)}
+#face.pop{animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){#face.pop{animation:none}}
+#who{font-family:var(--f-mono);font-size:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+#dlg.duda #who{color:var(--accent)} #dlg.sec #who{color:var(--ok)} #dlg.prz #who{color:var(--warn)} #dlg.inv #who,#dlg.ins #who{color:var(--no)}
+#say{font-size:31px;line-height:1.25;text-wrap:pretty}
+#txt{flex:1;min-width:0}
+#choices{display:none;gap:14px;flex:none}
+#choices.show{display:flex}
+.opt{font:inherit;color:var(--fg);cursor:pointer;background:var(--bg);border:2px solid #444a60;border-radius:12px;padding:14px 20px;text-align:left;width:280px}
+.opt kbd{font-family:var(--f-mono);font-size:16px;font-weight:600;border:1.5px solid var(--fg);border-radius:6px;padding:1px 9px;margin-right:10px}
+.opt b{font-size:23px}
+.opt span{display:block;font-family:var(--f-mono);font-size:15px;color:var(--dim);margin-top:8px}
+.opt.sel[data-v="safe"]{border-color:var(--ok);background:var(--ok-soft)}
+.opt.sel[data-v="skip"]{border-color:var(--no);background:var(--no-soft)}
+#next{position:absolute;right:22px;bottom:12px;font-family:var(--f-mono);font-size:14px;color:var(--dim)}
+#next.flash{color:var(--warn);font-weight:600}
+.stat.back{color:var(--fg);text-decoration:none;border-color:var(--accent);cursor:pointer}
+.stat.back:hover{background:var(--accent-soft)}
+
+/* celular em pé: pede para virar */
+#rotate{display:none;position:fixed;inset:0;z-index:999;background:#0b1030;color:#f4f6fd;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;font-family:"JetBrainsMono Nerd Font","JetBrains Mono",ui-monospace,monospace}
+#rotate svg{width:150px;height:150px}
+#rotate .ph{transform-origin:100px 100px;animation:turnphone 2.4s ease-in-out infinite}
+@keyframes turnphone{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#rotate b{font-size:26px;font-weight:800;line-height:1.2}
+#rotate span{font-size:16px;color:#cfd8ff;max-width:300px;line-height:1.4}
+@media (orientation:portrait) and (max-width:900px){#rotate{display:flex}}
+@media (prefers-reduced-motion:reduce){#rotate .ph{animation:none;transform:rotate(-90deg)}}
+</style>
+</head>
+<body>
+
+<!-- Personagens e ícones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="c-duda" viewBox="0 0 100 100">
+    <rect x="20" y="60" width="60" height="44" rx="20" fill="#8b98ff"/>
+    <circle cx="50" cy="40" r="24" fill="#d9a577"/>
+    <path d="M25 40a25 25 0 0 1 50 0c-5-9-14-13-25-13s-20 4-25 13z" fill="#2b2140"/>
+    <circle cx="41" cy="43" r="3.2" fill="#1c2030"/><circle cx="59" cy="43" r="3.2" fill="#1c2030"/>
+    <path d="M42 52q8 7 16 0" stroke="#1c2030" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <rect x="32" y="78" width="36" height="20" rx="3" fill="#e7e9f0"/><circle cx="50" cy="88" r="3.5" fill="#8b98ff"/>
+  </symbol>
+  <symbol id="c-sec" viewBox="0 0 100 100">
+    <path d="M50 6l36 13v27c0 25-17 41-36 49c-19-8-36-24-36-49V19z" fill="#5fd18e"/>
+    <path d="M50 17l25 9v20c0 18-12 31-25 38c-13-7-25-20-25-38V26z" fill="#173326"/>
+    <circle cx="40" cy="44" r="5.5" fill="#5fd18e"/><circle cx="60" cy="44" r="5.5" fill="#5fd18e"/>
+    <path d="M40 60q10 8 20 0" stroke="#5fd18e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="c-prz" viewBox="0 0 100 100">
+    <rect x="34" y="80" width="9" height="16" rx="3" fill="#c9891a"/><rect x="57" y="80" width="9" height="16" rx="3" fill="#c9891a"/>
+    <rect x="16" y="18" width="68" height="66" rx="9" fill="#f2b84b"/>
+    <path d="M16 27a9 9 0 0 1 9-9h50a9 9 0 0 1 9 9v10H16z" fill="#c9891a"/>
+    <rect x="31" y="10" width="7" height="17" rx="3.5" fill="#e7e9f0"/><rect x="62" y="10" width="7" height="17" rx="3.5" fill="#e7e9f0"/>
+    <circle cx="39" cy="56" r="4" fill="#3a2a08"/><circle cx="61" cy="56" r="4" fill="#3a2a08"/>
+    <path d="M31 47l13 4M69 47l-13 4" stroke="#3a2a08" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M41 70h18" stroke="#3a2a08" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="c-inv" viewBox="0 0 100 100">
+    <path d="M50 5c-23 0-37 19-37 45v50h74V50c0-26-14-45-37-45z" fill="#3a2c44" stroke="#ff8a80" stroke-width="2"/>
+    <ellipse cx="50" cy="50" rx="23" ry="21" fill="#0b0c11"/>
+    <path d="M33 46l14 5l-14 4z" fill="#ff8a80"/><path d="M67 46l-14 5l14 4z" fill="#ff8a80"/>
+    <path d="M42 63q8 -4 16 0" stroke="#ff8a80" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="c-ins" viewBox="0 0 100 100">
+    <rect x="20" y="60" width="60" height="44" rx="14" fill="#6b7088"/>
+    <path d="M50 62l6 8l-6 24l-6-24z" fill="#ff8a80"/>
+    <circle cx="50" cy="40" r="23" fill="#c98f6b"/>
+    <path d="M27 36a23 23 0 0 1 46 0c-8-6-15-8-23-8s-15 2-23 8z" fill="#20222c"/>
+    <circle cx="45" cy="43" r="3.2" fill="#1c2030"/><circle cx="63" cy="43" r="3.2" fill="#1c2030"/>
+    <path d="M46 53h12" stroke="#1c2030" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="60" y="72" width="15" height="19" rx="2" fill="#e7e9f0"/><rect x="63" y="76" width="9" height="5" fill="#6b7088"/>
+  </symbol>
+  <symbol id="c-nar" viewBox="0 0 100 100">
+    <path d="M30 14v74" stroke="#e7e9f0" stroke-width="6" stroke-linecap="round"/>
+    <path d="M33 18h44l-10 15l10 15H33z" fill="#8b98ff"/>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 100 110">
+    <path class="sh" d="M50 6l38 14v30c0 26-18 44-38 52c-20-8-38-26-38-52V20z"/>
+    <path class="crack" d="M54 22l-12 26l16 8l-12 28"/>
+  </symbol>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#979db0"/></marker>
+</defs></svg>
+
+<div id="rotate" role="status"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="ph"><rect x="62" y="24" width="76" height="152" rx="14" fill="#ffcf5a" stroke="#1a2238" stroke-width="7"/><rect x="72" y="40" width="56" height="110" rx="4" fill="#1b2f6e"/><circle cx="100" cy="163" r="6" fill="#1a2238"/></g></svg><b>Vire o celular</b><span>A viagem foi feita para a tela deitada.</span></div>
+<div id="stage">
+  <div id="hud">
+    <span class="mission"><b>Missão</b> · liberar um endpoint da API</span>
+    <span class="sp"></span>
+    <a class="stat back" id="back" href="palestra-sdlc-seguro-viagem-jogo.html#0">↩ Voltar à apresentação</a>
+    <span id="shields"></span>
+    <span class="stat">Dias investidos<b id="h-days">0</b></span>
+    <span class="stat debt">Dívidas<b id="h-debt">0</b></span>
+  </div>
+
+  <div id="map">
+    <svg viewBox="0 0 1408 214" role="img" aria-label="Mapa da jornada: Requisitos, Design, Código, Testes, Deploy e Produção">
+      <path class="road" d="M40 130 C100 130 110 90 170 90 S310 150 420 150 S560 90 670 90 S810 150 920 150 S1060 90 1170 90 S1290 124 1340 124"/>
+      <g class="node" data-p="1"><circle cx="170" cy="90" r="24"/><text class="num" x="170" y="97" text-anchor="middle">1</text><text x="170" y="146" text-anchor="middle">Requisitos</text></g>
+      <g class="node" data-p="2"><circle cx="420" cy="150" r="24"/><text class="num" x="420" y="157" text-anchor="middle">2</text><text x="420" y="204" text-anchor="middle">Design</text></g>
+      <g class="node" data-p="3"><circle cx="670" cy="90" r="24"/><text class="num" x="670" y="97" text-anchor="middle">3</text><text x="670" y="146" text-anchor="middle">Código</text></g>
+      <g class="node" data-p="4"><circle cx="920" cy="150" r="24"/><text class="num" x="920" y="157" text-anchor="middle">4</text><text x="920" y="204" text-anchor="middle">Testes</text></g>
+      <g class="node" data-p="5"><circle cx="1170" cy="90" r="24"/><text class="num" x="1170" y="97" text-anchor="middle">5</text><text x="1170" y="146" text-anchor="middle">Deploy</text></g>
+      <g class="node" data-p="6">
+        <rect x="1312" y="84" width="56" height="64" rx="6" fill="#1b1e28" stroke="#444a60" stroke-width="3"/>
+        <path d="M1312 84v-14h12v8h10v-8h12v8h10v-8h12v14z" fill="#444a60"/>
+        <rect x="1332" y="118" width="16" height="30" rx="8" fill="#12141b"/>
+        <text x="1340" y="184" text-anchor="middle">Produção</text>
+      </g>
+      <use href="#c-inv" x="1262" y="20" width="44" height="44" opacity=".85"/>
+      <g id="hero"><use href="#c-duda" x="-30" y="-84" width="60" height="60"/></g>
+    </svg>
+  </div>
+
+  <div id="scene">
+    <div id="timer"></div>
+
+    <div class="scene" id="s-intro">
+      <p class="label">Uma aventura de desenvolvimento seguro</p>
+      <p class="title">Missão Endpoint <span style="font-family:var(--f-mono);font-size:30px;font-weight:600;color:var(--accent);letter-spacing:0">GET /v1/cobrancas/{id}</span></p>
+      <div class="cast">
+        <div class="r" data-r="1"><svg><use href="#c-duda"/></svg><span><b>Ana</b>dev do time</span></div>
+        <div class="r" data-r="2"><svg><use href="#c-sec"/></svg><span><b>Sec</b>oferece os escudos</span></div>
+        <div class="r" data-r="3"><svg><use href="#c-prz"/></svg><span><b>Prazo</b>a entrega é sexta</span></div>
+        <div class="r" data-r="4"><svg><use href="#c-inv"/></svg><span><b>Invasor</b>espera em produção</span></div>
+      </div>
+    </div>
+
+    <div class="scene" id="s-l1">
+      <p class="label">Fase 1 · Requisitos · o que um atacante faria com este endpoint?</p>
+      <div class="ans">
+        <div class="a no r" data-r="1">Trocar o id e ler a cobrança de outro cliente <span>abuse case</span></div>
+        <div class="a no r" data-r="2">Varrer todos os ids e baixar a base inteira <span>abuse case</span></div>
+        <div class="a no r" data-r="3">Usar uma chave de API legítima para o que não devia <span>misuse case</span></div>
+      </div>
+      <p class="gain r" data-r="4"><i>Viram requisitos</i>Só o dono acessa cada cobrança · Chave com escopo mínimo e uso registrado</p>
+    </div>
+
+    <div class="scene" id="s-l2">
+      <svg class="dia" viewBox="0 0 1408 330" role="img" aria-label="Fluxo de dados do endpoint com três ameaças e suas mitigações">
+        <line x1="430" y1="34" x2="430" y2="320" stroke="#5d6377" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <text class="m" x="430" y="20" text-anchor="middle">FRONTEIRA DE CONFIANÇA</text>
+        <line class="ar" x1="308" y1="176" x2="550" y2="176" marker-end="url(#arr)"/>
+        <line class="ar" x1="848" y1="176" x2="1090" y2="176" marker-end="url(#arr)"/>
+        <rect class="box" x="40" y="128" width="260" height="96" rx="10"/><text class="n" x="170" y="184" text-anchor="middle">Cliente da API</text>
+        <rect class="box" x="560" y="128" width="280" height="96" rx="10"/><text class="n" x="700" y="184" text-anchor="middle">API</text>
+        <rect class="box" x="1100" y="128" width="268" height="96" rx="10"/><text class="n" x="1234" y="184" text-anchor="middle">Banco de cobranças</text>
+        <rect x="352" y="190" width="156" height="30" fill="#1b1e28"/><text class="d" x="430" y="212" text-anchor="middle">chave + id</text>
+        <text class="d" x="969" y="212" text-anchor="middle">busca a cobrança</text>
+        <g class="r" data-r="1"><line x1="430" y1="88" x2="430" y2="168" stroke="#ff8a80" stroke-width="1.5"/><rect class="bno" x="310" y="42" width="240" height="46" rx="8"/><text class="n tno" x="430" y="73" text-anchor="middle" style="font-size:21px">Chave interceptada</text></g>
+        <g class="r" data-r="2"><line x1="700" y1="88" x2="700" y2="128" stroke="#ff8a80" stroke-width="1.5"/><rect class="bno" x="590" y="42" width="220" height="46" rx="8"/><text class="n tno" x="700" y="73" text-anchor="middle" style="font-size:21px">Varredura de ids</text></g>
+        <g class="r" data-r="3"><line x1="1234" y1="88" x2="1234" y2="128" stroke="#ff8a80" stroke-width="1.5"/><rect class="bno" x="1094" y="42" width="280" height="46" rx="8"/><text class="n tno" x="1234" y="73" text-anchor="middle" style="font-size:21px">Dados demais na resposta</text></g>
+        <g class="r" data-r="4">
+          <rect class="bok" x="306" y="262" width="232" height="46" rx="8"/><text class="n tok" x="422" y="293" text-anchor="middle" style="font-size:21px">TLS em tudo</text>
+          <rect class="bok" x="548" y="262" width="304" height="46" rx="8"/><text class="n tok" x="700" y="293" text-anchor="middle" style="font-size:21px">Limite por chave + UUID</text>
+          <rect class="bok" x="1094" y="262" width="280" height="46" rx="8"/><text class="n tok" x="1234" y="293" text-anchor="middle" style="font-size:21px">Só os campos necessários</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="scene" id="s-l3">
+      <div class="code bad" id="badcode"><p class="lab">Fase 3 · Código · o handler do endpoint</p><pre>cobranca = db.cobrancas.find(id)
+return cobranca</pre></div>
+      <div class="code good r" data-r="2"><p class="lab">Correção · buscar só entre as cobranças de quem chamou</p><pre>cobranca = db.cobrancas.find(id, cliente: chave.cliente)
+return cobranca</pre></div>
+    </div>
+
+    <div class="scene" id="s-l4">
+      <p class="label">Fase 4 · Testes · qual ferramenta pega cada problema?</p>
+      <div class="qa">
+        <div class="q">Chave de API esquecida em um commit</div><div class="to">→</div><div class="ra r" data-r="1">Secret scanning</div>
+        <div class="q">Biblioteca com falha conhecida</div><div class="to">→</div><div class="ra r" data-r="2">SCA</div>
+        <div class="q">Endpoint devolve dados de outro usuário</div><div class="to">→</div><div class="ra r" data-r="3">DAST ou pentest</div>
+      </div>
+    </div>
+
+    <div class="scene" id="s-l5">
+      <p class="label">Fase 5 · Deploy · saiu um patch crítico. Em quanto tempo sabemos se nos afeta?</p>
+      <div class="ans">
+        <div class="a ok r" data-r="1">Em minutos: consultamos o inventário <span>com SBOM</span></div>
+        <div class="a mid r" data-r="2">Em dias: alguém procura repositório por repositório <span>sem inventário</span></div>
+        <div class="a no r" data-r="3">Não sabemos: descobrimos pelo ataque <span>sem monitoramento</span></div>
+      </div>
+    </div>
+
+    <div class="scene" id="s-prod">
+      <div class="events">
+        <div class="ev r" data-r="1" data-ev="1"><p class="src">Caso real · C&amp;M Software, 2025</p><h2>Acesso legítimo usado para fraude</h2><p class="txt"></p><p class="res"></p></div>
+        <div class="ev r" data-r="2" data-ev="2"><p class="src">Falha de desenho</p><h2>Base inteira baixada</h2><p class="txt"></p><p class="res"></p></div>
+        <div class="ev r" data-r="3" data-ev="3"><p class="src">OWASP Top 10 · A01</p><h2>Cobrança de outro cliente exposta</h2><p class="txt"></p><p class="res"></p></div>
+        <div class="ev r" data-r="4" data-ev="4"><p class="src">Caso real · worm Shai-Hulud, 2025</p><h2>Dependência comprometida</h2><p class="txt"></p><p class="res"></p></div>
+        <div class="ev r" data-r="5" data-ev="5"><p class="src">Caso real · React2Shell, 2025</p><h2>Falha crítica no framework</h2><p class="txt"></p><p class="res"></p></div>
+      </div>
+    </div>
+
+    <div class="scene" id="s-score">
+      <p class="label">Placar final · quanto custou cada caminho</p>
+      <div class="bars">
+        <div class="bar" id="bar-you"><p class="lab">O caminho de vocês <span></span></p><div class="track"><div class="seg b"></div><div class="seg a"></div></div></div>
+        <div class="bar r" data-r="1" id="bar-safe"><p class="lab">Com os cinco escudos <span></span></p><div class="track"><div class="seg b"></div><div class="seg a"></div></div></div>
+        <div class="bar r" data-r="2" id="bar-skip"><p class="lab">Sem nenhum escudo <span></span></p><div class="track"><div class="seg b"></div><div class="seg a"></div></div></div>
+      </div>
+      <p class="fine">Verde: dias investidos antes. Vermelho: dias pagos depois, em produção. Os dias são ilustrativos, definidos para o jogo; a proporção segue a curva de custo de Boehm (1981).</p>
+    </div>
+
+    <div class="scene" id="s-end">
+      <p class="label">Fora do jogo · três coisas para a próxima sprint</p>
+      <div class="acts">
+        <div class="act r" data-r="1"><div class="num">1</div><div><h2>Escrever um abuse case para uma história</h2><p>Uma pergunta no refinamento: o que um atacante faria com isso?</p></div></div>
+        <div class="act r" data-r="2"><div class="num">2</div><div><h2>Ligar SCA e secret scanning no pipeline</h2><p>Saber o que importamos e parar credencial antes do merge.</p></div></div>
+        <div class="act r" data-r="3"><div class="num">3</div><div><h2>Modelar ameaças por 30 minutos na próxima feature</h2><p>As quatro perguntas, um quadro branco, antes de codar.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dlg">
+    <svg id="face" viewBox="0 0 100 100"><use id="faceuse" href="#c-nar"/></svg>
+    <div id="txt"><p id="who"></p><p id="say"></p></div>
+    <div id="choices">
+      <button class="opt" data-v="safe"><kbd>A</kbd><b id="optA"></b><span>ganha o escudo · +1 dia</span></button>
+      <button class="opt" data-v="skip"><kbd>B</kbd><b id="optB"></b><span>sem escudo · 0 dia</span></button>
+    </div>
+    <span id="next">→ continuar</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  var NAMES={nar:'Narração',duda:'Ana',sec:'Sec',prz:'Prazo',inv:'Invasor',ins:'Insider'};
+  // Posição do herói em cada parada do mapa (0 = largada, 6 = produção).
+  var POS=[[40,130],[170,90],[420,150],[670,90],[920,150],[1170,90],[1340,96]];
+  // Custo, em dias, de cada dívida quando ela aparece em produção (valores do jogo).
+  var LATER={1:6,2:10,3:5,4:8,5:12};
+  var EVTXT={
+    1:{safe:'Escopo mínimo: a chave não alcançava a operação.',skip:'Ninguém tinha pensado em quem já tem uma chave válida.'},
+    2:{safe:'Id aleatório e limite por chave: a varredura parou cedo.',skip:'Ids em sequência e sem limite: a base inteira saiu.'},
+    3:{safe:'Barrada no pull request, antes do merge.',skip:'Encontrada por um terceiro, já em produção.'},
+    4:{safe:'O SCA bloqueou a versão maliciosa no build.',skip:'A versão maliciosa rodou dentro do pipeline.'},
+    5:{safe:'O inventário mostrou onde atualizar no mesmo dia.',skip:'Exploração antes de alguém saber que usávamos.'}
+  };
+
+  // Roteiro: cada item é uma fala. st = parada do herói, scene/rev = cena e quantos itens revelar,
+  // timer = cronômetro do desafio, choice = decisão da fase, res = reação à decisão, ev = evento em produção.
+  var B=[
+    {st:0,scene:'intro',rev:0,who:'nar',text:'A missão: liberar um endpoint novo na API, o que consulta uma cobrança. No caminho, cinco fases. Vocês são o time.'},
+    {rev:1,who:'duda',text:'Oi, eu sou Ana. Eu escrevo o código, mas quem decide o caminho são vocês.'},
+    {rev:2,who:'sec',text:'Eu sou Sec. Em cada fase eu ofereço um escudo. Cada escudo custa um dia.'},
+    {rev:3,who:'prz',text:'E eu sou o Prazo. A entrega é sexta-feira. Só lembrando.'},
+    {rev:4,who:'inv',text:'Eu espero vocês em produção. Sem pressa.'},
+    {rev:4,who:'nar',text:'Aquecimento: quem aqui já viu uma senha dentro de um repositório?'},
+
+    {st:1,scene:'l1',rev:0,who:'inv',text:'Um endpoint novo? Eu adoro endpoints novos.'},
+    {who:'sec',timer:45,text:'Desafio: pensem como ele. O que vocês fariam com este endpoint?'},
+    {rev:1,who:'inv',text:'Eu trocaria o id na URL para ler a cobrança de outro cliente.'},
+    {rev:2,who:'inv',text:'Ou varreria todos os ids, um por um, até baixar a base inteira.'},
+    {rev:3,who:'ins',text:'Eu nem preciso invadir. Já tenho uma chave de API válida. Só vou usar para o que não devia.'},
+    {rev:4,who:'sec',text:'Cada resposta é um caso de abuso, e cada caso de abuso vira um requisito testável. O catálogo pronto é o OWASP ASVS.'},
+    {who:'prz',text:'Escrever tudo isso leva um dia. O endpoint funciona sem.'},
+    {choice:1,who:'duda',text:'Escrevemos os casos de abuso antes de começar?',A:'Sim, escrever',B:'Não, seguir'},
+    {res:1,safe:['sec','Escudo de Requisitos conquistado. Os dois requisitos entram com critério de aceite.'],skip:['inv','Obrigado. A gente se vê em produção.']},
+
+    {st:2,scene:'l2',rev:0,who:'duda',text:'Este é o desenho: o cliente manda a chave de API e o id, a API busca a cobrança no banco.'},
+    {who:'sec',timer:60,text:'Desafio: um minuto. O que pode dar errado neste desenho?'},
+    {rev:1,who:'inv',text:'Eu escuto a rede e copio a chave no caminho.'},
+    {rev:2,who:'inv',text:'Os ids são em sequência. Eu peço um por um, e ninguém me limita.'},
+    {rev:3,who:'inv',text:'E a resposta traz o registro inteiro do banco. Eu leio campos que ninguém pretendia mostrar.'},
+    {rev:4,who:'sec',text:'Para cada ameaça, uma mitigação. Vocês acabaram de fazer uma modelagem de ameaças. A ferramenta é o OWASP Threat Dragon.'},
+    {who:'prz',text:'Redesenhar agora? O desenho é simples. Vai assim.'},
+    {choice:2,who:'duda',text:'Colocamos essas mitigações no desenho antes de codar?',A:'Sim, redesenhar',B:'Não, é simples'},
+    {res:2,safe:['sec','Escudo de Design conquistado. As mitigações agora fazem parte da arquitetura.'],skip:['inv','Falha de desenho não se corrige com patch. Eu espero.']},
+
+    {st:3,scene:'l3',rev:0,who:'duda',text:'Escrevi o handler do endpoint. Está funcionando!'},
+    {who:'sec',timer:30,text:'Desafio: trinta segundos. Onde está a falha?'},
+    {rev:1,who:'inv',text:'Eu troco o id na URL, e a API me entrega a cobrança de outro cliente.'},
+    {rev:2,who:'sec',text:'Isso é controle de acesso quebrado, o item A01 do OWASP Top 10: o primeiro da lista. A correção é checar o dono em toda busca.'},
+    {who:'prz',text:'Revisão em todo pull request atrasa o merge. Confia.'},
+    {choice:3,who:'duda',text:'Revisão de código e SAST em todo pull request?',A:'Sim, revisar',B:'Não, sem tempo'},
+    {res:3,safe:['sec','Escudo de Código conquistado. Uma pessoa e uma ferramenta olham cada mudança.'],skip:['inv','Vocês viram a falha. O pipeline de vocês não vai ver.']},
+
+    {st:4,scene:'l4',rev:0,who:'sec',text:'Desafio: três problemas. Qual ferramenta pega cada um?'},
+    {rev:1,who:'sec',text:'Chave esquecida em um commit: secret scanning.'},
+    {rev:2,who:'sec',text:'Biblioteca com falha conhecida: SCA, a análise das dependências.'},
+    {rev:3,who:'sec',text:'Dados de outro usuário: só aparece com a aplicação rodando. DAST ou pentest.'},
+    {who:'sec',text:'Nenhuma ferramenta cobre tudo sozinha. O roteiro de testes pronto é o OWASP WSTG.'},
+    {who:'prz',text:'O endpoint responde 200. Então está testado, não está?'},
+    {choice:4,who:'duda',text:'Ligamos SCA e secret scanning no pipeline?',A:'Sim, ligar',B:'Não, só funcional'},
+    {res:4,safe:['sec','Escudo de Testes conquistado. O pipeline confere tudo o que vocês importam.'],skip:['inv','Ótimo. O código dos outros entra sem ninguém olhar.']},
+
+    {st:5,scene:'l5',rev:0,who:'sec',text:'Último desafio: saiu um patch crítico hoje. Em quanto tempo sabemos se ele nos afeta?'},
+    {rev:1,who:'sec',text:'Com inventário, em minutos.'},
+    {rev:2,who:'duda',text:'Sem inventário, eu abro repositório por repositório. Dias.'},
+    {rev:3,who:'inv',text:'E sem monitoramento, quem avisa sou eu.'},
+    {who:'sec',text:'O inventário de componentes tem formato padrão: OWASP CycloneDX.'},
+    {who:'prz',text:'Sobe logo! Se der problema, alguém avisa.'},
+    {choice:5,who:'duda',text:'Preparamos inventário, alertas e plano de incidentes antes de subir?',A:'Sim, preparar',B:'Não, subir'},
+    {res:5,safe:['sec','Escudo de Deploy conquistado. A operação está pronta para detectar e responder.'],skip:['inv','Combinado. Eu aviso.']},
+
+    {st:6,scene:'prod',rev:0,who:'nar',text:'O endpoint está no ar. E os ataques começam.'},
+    {rev:1,ev:1,who:'ins',text:'Acesso legítimo, operação indevida. Aconteceu de verdade: C&M Software, julho de 2025.'},
+    {rev:2,ev:2,who:'inv',text:'Comecei a varrer os ids. Vamos ver quantas cobranças eu consigo baixar.'},
+    {rev:3,ev:3,who:'inv',text:'Troquei o id na URL.'},
+    {rev:4,ev:4,who:'inv',text:'Infectei uma biblioteca que vocês importam. Aconteceu de verdade: o worm Shai-Hulud, em 2025.'},
+    {rev:5,ev:5,who:'inv',text:'Falha crítica no framework. Aconteceu de verdade: React2Shell, dezembro de 2025. Comecei a explorar em dias.'},
+
+    {scene:'score',rev:0,who:'nar',verdict:true},
+    {rev:1,who:'sec',text:'Com os cinco escudos: cinco dias de investimento e nenhum incidente.'},
+    {rev:2,who:'inv',text:'Sem nenhum: 41 dias apagando incêndio. O meu caminho preferido.'},
+    {who:'prz',text:'Eu só queria entregar na sexta. O caminho seguro era o mais rápido.'},
+
+    {scene:'end',rev:0,who:'duda',text:'Fora do jogo: três coisas que cabem na próxima sprint.'},
+    {rev:1,who:'duda',text:'Uma: um caso de abuso para uma história.'},
+    {rev:2,who:'duda',text:'Duas: SCA e secret scanning ligados no pipeline.'},
+    {rev:3,who:'duda',text:'Três: trinta minutos de modelagem de ameaças na próxima feature.'},
+    {who:'sec',text:'Segurança não é a última etapa. É o caminho inteiro.'}
+  ];
+
+  var stage=document.getElementById('stage'), dlg=document.getElementById('dlg');
+  var cur=0, choices={}, tick=null;
+  function q(s,c){return [].slice.call((c||document).querySelectorAll(s))}
+  function score(){var b=0,a=0,d=0;for(var k=1;k<=5;k++){if(choices[k]==='safe')b++;else if(choices[k]==='skip'){a+=LATER[k];d++}}return {before:b,after:a,debt:d}}
+
+  // Escudos da barra superior
+  var sh=document.getElementById('shields');
+  for(var i=1;i<=5;i++){sh.insertAdjacentHTML('beforeend','<svg data-p="'+i+'" viewBox="0 0 100 110"><path class="sh" d="M50 6l38 14v30c0 26-18 44-38 52c-20-8-38-26-38-52V20z"/><path class="crack" d="M54 22l-12 26l16 8l-12 28"/></svg>')}
+
+  function stopTimer(){if(tick){clearInterval(tick);tick=null}}
+  function drawTimer(left,state){var t=document.getElementById('timer');t.className='show'+(state?' '+state:'');t.innerHTML=(state==='end'?'Tempo!':left)+'<small>T inicia</small>'}
+  function toggleTimer(){
+    var s=B[cur].timer; if(!s)return;
+    if(tick){stopTimer();drawTimer(s,'');return}
+    var left=s; drawTimer(left,'run');
+    tick=setInterval(function(){left--; if(left<=0){stopTimer();drawTimer(0,'end')} else drawTimer(left,'run')},1000);
+  }
+  function setBar(id,b,a){
+    var el=document.getElementById(id), px=26;
+    el.querySelector('.seg.b').style.width=(b*px)+'px';
+    el.querySelector('.seg.a').style.width=(a*px)+'px';
+    el.querySelector('.lab span').textContent=b+' antes + '+a+' depois = '+(b+a)+' dias';
+  }
+  function render(){
+    // Estado acumulado: parada, cena e itens revelados valem até a próxima fala que os altere.
+    var st=0, scene='intro', rev=0;
+    for(var i=0;i<=cur;i++){ if(B[i].st!==undefined)st=B[i].st; if(B[i].scene){scene=B[i].scene;rev=0} if(B[i].rev!==undefined)rev=B[i].rev }
+    var b=B[cur], sc=score(), who=b.who, text=b.text;
+    if(b.res){ var v=choices[b.res]==='safe'?b.safe:b.skip; who=v[0]; text=v[1] }
+    if(b.verdict){
+      text=sc.debt===0?'Vocês investiram cinco dias e não tiveram nenhum incidente.'
+        :'Vocês economizaram '+sc.debt+(sc.debt>1?' dias':' dia')+' no começo e pagaram '+sc.after+' dias em produção.';
+    }
+    // Mapa
+    document.getElementById('hero').style.transform='translate('+POS[st][0]+'px,'+POS[st][1]+'px)';
+    q('#map .node').forEach(function(n){
+      var p=+n.dataset.p; n.classList.toggle('cur',p===st);
+      n.classList.toggle('safe',choices[p]==='safe'); n.classList.toggle('skip',choices[p]==='skip');
+    });
+    // Cena
+    q('.scene').forEach(function(s){s.classList.toggle('on',s.id==='s-'+scene)});
+    q('#s-'+scene+' .r').forEach(function(e){e.classList.toggle('on',+e.dataset.r<=rev)});
+    document.getElementById('badcode').classList.toggle('hit',scene==='l3'&&rev>=1);
+    q('.ev').forEach(function(e){
+      var k=e.dataset.ev, v=choices[k]==='safe'?'safe':'skip';
+      e.classList.remove('safe','skip'); e.classList.add(v);
+      e.querySelector('.txt').textContent=EVTXT[k][v];
+      e.querySelector('.res').textContent=v==='safe'?'Bloqueado':'+'+LATER[k]+' dias';
+    });
+    setBar('bar-you',sc.before,sc.after); setBar('bar-safe',5,0); setBar('bar-skip',0,41);
+    // Diálogo
+    dlg.className=who;
+    document.getElementById('faceuse').setAttribute('href','#c-'+who);
+    var f=document.getElementById('face'); f.classList.remove('pop'); void f.getBoundingClientRect(); f.classList.add('pop');
+    document.getElementById('who').textContent=NAMES[who];
+    document.getElementById('say').textContent=text;
+    var ch=document.getElementById('choices'); ch.classList.toggle('show',!!b.choice);
+    if(b.choice){
+      document.getElementById('optA').textContent=b.A; document.getElementById('optB').textContent=b.B;
+      q('.opt').forEach(function(o){o.classList.toggle('sel',choices[b.choice]===o.dataset.v)});
+    }
+    var nx=document.getElementById('next'); nx.classList.remove('flash');
+    nx.textContent=b.choice&&!choices[b.choice]?'votem: A ou B':(cur===B.length-1?'fim':'→ continuar');
+    // Barra superior
+    q('#shields svg').forEach(function(s){s.setAttribute('class',choices[s.dataset.p]||'')});
+    document.getElementById('h-days').textContent=sc.before;
+    document.getElementById('h-debt').textContent=sc.debt;
+    stopTimer(); if(b.timer)drawTimer(b.timer,''); else document.getElementById('timer').className='';
+    history.replaceState(null,'',location.pathname+location.search+'#'+cur);
+  }
+  function choose(v){var c=B[cur].choice; if(!c)return; choices[c]=v; render()}
+  function next(){
+    var b=B[cur];
+    if(b.choice&&!choices[b.choice]){document.getElementById('next').classList.add('flash');return}
+    if(cur<B.length-1){cur++;render()}
+  }
+  function prev(){if(cur>0){cur--;render()}}
+  function fit(){var k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform='scale('+k+') translate(-50%,-50%)'}
+
+  addEventListener('keydown',function(e){
+    var k=e.key.toLowerCase();
+    if(['arrowright','pagedown',' ','enter'].indexOf(k)>=0){e.preventDefault();next()}
+    else if(['arrowleft','pageup','backspace'].indexOf(k)>=0){e.preventDefault();prev()}
+    else if(k==='a')choose('safe');
+    else if(k==='b')choose('skip');
+    else if(k==='t')toggleTimer();
+    else if(k==='home'){cur=0;choices={};render()}
+    else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  });
+  document.getElementById('back').addEventListener('click',function(e){e.stopPropagation()});
+  q('.opt').forEach(function(o){o.addEventListener('click',function(e){e.stopPropagation();choose(o.dataset.v)})});
+  document.getElementById('timer').addEventListener('click',function(e){e.stopPropagation();toggleTimer()});
+  stage.addEventListener('click',function(e){(e.clientX<innerWidth*0.2)?prev():next()});
+  addEventListener('resize',fit);
+
+  // Para ensaio: ?c=sbsbs preenche os votos (s = escudo, b = sem escudo); #40 abre na fala 40.
+  var pre=(location.search.match(/[?&]c=([sb]{1,5})/)||[])[1]||'';
+  pre.split('').forEach(function(ch,i){choices[i+1]=ch==='s'?'safe':'skip'});
+  var h=parseInt(location.hash.replace('#',''),10); if(h>=0&&h<B.length)cur=h;
+  fit();render();
+})();
+</script>
+</body>
+</html>
