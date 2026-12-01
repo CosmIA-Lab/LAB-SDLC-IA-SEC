@@ -1,0 +1,3154 @@
+{
+  "version": "2.3.0",
+  "summary": {
+    "title": "VendaJá: plataforma de lojas virtuais",
+    "owner": "Time de produto",
+    "description": "Modelo de ameaças de exemplo, usado na apresentação 'Desbravando o desenvolvimento seguro'. Empresa e sistema fictícios.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [
+      {
+        "name": "Desenvolvimento"
+      },
+      {
+        "name": "Segurança"
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 15,
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Visão geral da plataforma",
+        "diagramType": "STRIDE",
+        "placeholder": "Novo diagrama STRIDE",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.3.0",
+        "cells": [
+          {
+            "position": {
+              "x": 270,
+              "y": 30
+            },
+            "size": {
+              "width": 870,
+              "height": 790
+            },
+            "attrs": {
+              "label": {
+                "text": "Plataforma VendaJá (nuvem)"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "f280c4fa-96ca-55e8-93ca-69bf091b29d4",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Plataforma VendaJá (nuvem)",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 1170,
+              "y": 650
+            },
+            "size": {
+              "width": 260,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "VendaJá: plataforma fictícia onde lojistas criam\nlojas virtuais. Todas as lojas compartilham\no mesmo banco (multi-inquilino)."
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 2,
+            "id": "3d9f10cf-dc0b-521b-93f6-7e14226bbda1",
+            "data": {
+              "type": "tm.Text",
+              "name": "VendaJá: plataforma fictícia onde lojistas criam\nlojas virtuais. Todas as lojas compartilham\no mesmo banco (multi-inquilino).",
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 115
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Comprador"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "49fe3093-a2c2-59fe-b25b-f88f69e75e9a"
+                },
+                {
+                  "group": "right",
+                  "id": "f49ff3ac-ad36-576f-9e31-9eb4a28afff1"
+                },
+                {
+                  "group": "bottom",
+                  "id": "b7fcb484-4b76-59b0-8ee9-b9dbc78c034a"
+                },
+                {
+                  "group": "left",
+                  "id": "2b243f8d-e757-51da-9b68-fe1f60b72b13"
+                }
+              ]
+            },
+            "id": "1d9134b7-8e93-5614-a179-af4ef3cae35a",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Comprador",
+              "description": "Cliente final de uma loja",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 485
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Lojista"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 4,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "d0460f87-87b8-5fae-a049-42095be2344f"
+                },
+                {
+                  "group": "right",
+                  "id": "6f5faab3-6125-5725-9b09-eab9080406a8"
+                },
+                {
+                  "group": "bottom",
+                  "id": "a922f143-d1fb-5798-aaa2-27ebab5fbfcd"
+                },
+                {
+                  "group": "left",
+                  "id": "bbb7ac26-b6cc-5301-8c65-d292f8ec1b23"
+                }
+              ]
+            },
+            "id": "1fe4f21b-12a3-574f-98f7-0061559d00b1",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Lojista",
+              "description": "Dono da loja virtual",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "bf8bf7c7-624a-58c9-9c0f-9135e66696c7",
+                  "title": "Lojista nega ter trocado a conta de repasse",
+                  "type": "Repudiation",
+                  "severity": "Medium",
+                  "status": "Open",
+                  "description": "O lojista (ou quem invadiu a conta dele) troca a conta bancária que recebe as vendas e depois diz que não foi ele.",
+                  "mitigation": "Registrar a troca no log de auditoria com IP e dispositivo; confirmar por e-mail; nova conta só vale depois de 48 horas.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 675
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Equipe de suporte"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "e2232f7e-b727-50ec-9fda-522e37f1ee7b"
+                },
+                {
+                  "group": "right",
+                  "id": "b3010ed5-1a57-5666-9651-890211012762"
+                },
+                {
+                  "group": "bottom",
+                  "id": "bae1382c-dab6-5e9f-9108-fa2794cd34fc"
+                },
+                {
+                  "group": "left",
+                  "id": "58f6f0f9-6fb2-5592-971d-f32d97e6502c"
+                }
+              ]
+            },
+            "id": "563e7a40-be77-53a6-a1c8-28ecbd73dd66",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Equipe de suporte",
+              "description": "Funcionários internos",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1200,
+              "y": 115
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Gateway de pagamento"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 6,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "41e708cf-d5a8-50e0-81b5-5f59898d54c3"
+                },
+                {
+                  "group": "right",
+                  "id": "7dba45e8-0322-50a6-ad1b-4d388f4c644f"
+                },
+                {
+                  "group": "bottom",
+                  "id": "3f38f811-aa65-5a07-8822-86807f728c38"
+                },
+                {
+                  "group": "left",
+                  "id": "cc1fd86a-462c-5c24-8382-bfd53f0c172c"
+                }
+              ]
+            },
+            "id": "2725fc18-a4f7-5070-9a3c-df4b875dc477",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Gateway de pagamento",
+              "description": "Serviço externo de cobrança",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1200,
+              "y": 485
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "App de terceiros"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 7,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "02caae46-6e7a-5411-aa71-3754b9a17ace"
+                },
+                {
+                  "group": "right",
+                  "id": "42d99e43-2f1a-5084-8d2b-2cfda278980f"
+                },
+                {
+                  "group": "bottom",
+                  "id": "f6f0c1fa-d60a-5971-9605-a1144d2b2b48"
+                },
+                {
+                  "group": "left",
+                  "id": "4898e19c-cf4d-559f-847b-ae80b8d0ae53"
+                }
+              ]
+            },
+            "id": "1e0a7e0e-dbda-51df-8e32-08dd432aa19c",
+            "data": {
+              "type": "tm.Actor",
+              "name": "App de terceiros",
+              "description": "Integrações instaladas pelo lojista",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "33d58dd1-4f68-54f1-9cb4-ddfc9a8d49bf",
+                  "title": "App de terceiro com acesso demais",
+                  "type": "Elevation of privilege",
+                  "severity": "Medium",
+                  "status": "Open",
+                  "description": "O lojista instala um app de integração e o token dele acessa todos os dados da loja, inclusive os dos compradores.",
+                  "mitigation": "OAuth com escopos mínimos por app; o lojista vê e revoga os acessos; revisão dos apps antes de publicar.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 330,
+              "y": 80
+            },
+            "size": {
+              "width": 140,
+              "height": 140
+            },
+            "attrs": {
+              "text": {
+                "text": "Vitrine da loja"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 8,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "362f505f-7c6f-5213-bd43-3fe94137bb80"
+                },
+                {
+                  "group": "right",
+                  "id": "43b861f4-b845-58bd-a8cd-ebfe64f9dcf0"
+                },
+                {
+                  "group": "bottom",
+                  "id": "77517266-df9d-554e-bf2c-91143b9fbdd5"
+                },
+                {
+                  "group": "left",
+                  "id": "3c7a2177-cffe-5c9c-907a-7edddc455aab"
+                }
+              ]
+            },
+            "id": "a8d2f0d2-b3ac-5fd3-9392-db7f0a2aca1e",
+            "data": {
+              "type": "tm.Process",
+              "name": "Vitrine da loja",
+              "description": "Site público de cada loja",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "de1373cf-e4fb-52b7-acd1-c5f34f9951db",
+                  "title": "Script malicioso na descrição ou no tema da loja",
+                  "type": "Tampering",
+                  "severity": "High",
+                  "status": "Open",
+                  "description": "Um lojista mal-intencionado (ou com a conta invadida) põe JavaScript na descrição de um produto ou no tema. O script roda no navegador dos compradores e rouba dados digitados.",
+                  "mitigation": "Sanitizar todo HTML vindo do lojista; Content Security Policy rígida; temas personalizados em ambiente isolado.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                }
+              ],
+              "isWebApplication": true
+            }
+          },
+          {
+            "position": {
+              "x": 620,
+              "y": 80
+            },
+            "size": {
+              "width": 140,
+              "height": 140
+            },
+            "attrs": {
+              "text": {
+                "text": "Checkout"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 9,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "e80b9bf1-7109-5c51-bdd4-464b93b4ff86"
+                },
+                {
+                  "group": "right",
+                  "id": "bed70b26-83b1-532f-b074-27e0f33ce747"
+                },
+                {
+                  "group": "bottom",
+                  "id": "7b32b9d2-9c84-52d4-8a31-a67f3a806aa4"
+                },
+                {
+                  "group": "left",
+                  "id": "3c6ce855-aeae-50a3-a1b1-256b401d82c5"
+                }
+              ]
+            },
+            "id": "4f75188b-44fe-57a1-af6c-6095362083c5",
+            "data": {
+              "type": "tm.Process",
+              "name": "Checkout",
+              "description": "Carrinho e pagamento",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "6fb75993-821a-5f5b-acbc-d3adc0e4f97c",
+                  "title": "Comprador altera o preço no carrinho",
+                  "type": "Tampering",
+                  "severity": "High",
+                  "status": "Open",
+                  "description": "O comprador edita a requisição e envia um preço menor. Se o servidor confiar no valor recebido, o pedido sai mais barato.",
+                  "mitigation": "O servidor recalcula o total a partir do banco; nunca usar preço enviado pelo navegador.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                },
+                {
+                  "id": "13c5fb85-5047-56be-9411-8df47c307fbc",
+                  "title": "Bots derrubam o checkout na Black Friday",
+                  "type": "Denial of service",
+                  "severity": "Medium",
+                  "status": "Open",
+                  "description": "Rajadas de requisições automatizadas no pico de vendas deixam o checkout fora do ar para todas as lojas.",
+                  "mitigation": "Limite de requisições por IP e por loja; fila para picos; proteção anti-bot.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                }
+              ],
+              "isWebApplication": true,
+              "handlesCardPayment": true
+            }
+          },
+          {
+            "position": {
+              "x": 900,
+              "y": 260
+            },
+            "size": {
+              "width": 140,
+              "height": 140
+            },
+            "attrs": {
+              "text": {
+                "text": "Receptor de webhooks"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 10,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "0ea32997-7aa3-55a9-9da2-31bf0487cdd2"
+                },
+                {
+                  "group": "right",
+                  "id": "fd4250dc-c3f4-516c-b0d6-c04e0f61e329"
+                },
+                {
+                  "group": "bottom",
+                  "id": "9a1dc2fc-d834-56bb-ace0-1e8e6085e5f6"
+                },
+                {
+                  "group": "left",
+                  "id": "861c0635-ad27-5980-9582-14dd2126270b"
+                }
+              ]
+            },
+            "id": "12d76634-90c0-5d5d-826c-36710a99fa8b",
+            "data": {
+              "type": "tm.Process",
+              "name": "Receptor de webhooks",
+              "description": "Recebe avisos do gateway",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "92e850a7-8d8b-5332-94a5-27ff17068d3b",
+                  "title": "Aviso falso de pagamento aprovado",
+                  "type": "Spoofing",
+                  "severity": "High",
+                  "status": "Open",
+                  "description": "Um atacante chama o endereço do webhook fingindo ser o gateway e marca um pedido como pago sem ter pago.",
+                  "mitigation": "Validar a assinatura (HMAC) de cada aviso; confirmar o status consultando o gateway antes de liberar o pedido.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 310,
+              "y": 290
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Imagens das lojas"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 11,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "b928aa50-64eb-52ec-8455-87d247554f5d"
+                },
+                {
+                  "group": "right",
+                  "id": "ad1ade78-e838-558f-803f-9a88087a2358"
+                },
+                {
+                  "group": "bottom",
+                  "id": "8cb10794-ce5b-5676-82d4-4807976ac70a"
+                },
+                {
+                  "group": "left",
+                  "id": "7c994d88-3456-506c-aaa6-9ffd7cb4817c"
+                }
+              ]
+            },
+            "id": "22a3557a-a588-519f-9a31-dd7d7f78af5a",
+            "data": {
+              "type": "tm.Store",
+              "name": "Imagens das lojas",
+              "description": "Arquivos enviados pelos lojistas",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "f53f0ea6-5463-5a98-91fc-7f30d692c738",
+                  "title": "Arquivo malicioso disfarçado de imagem",
+                  "type": "Tampering",
+                  "severity": "Medium",
+                  "status": "Open",
+                  "description": "Um upload com extensão de imagem traz script (SVG, HTML) ou um arquivo enorme.",
+                  "mitigation": "Checar o tipo real do arquivo; reprocessar e redimensionar toda imagem; servir de um domínio separado; limite de tamanho.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 600,
+              "y": 290
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Banco multilojas"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 12,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "68927cfa-1926-5cbc-af04-581775296d32"
+                },
+                {
+                  "group": "right",
+                  "id": "03ad2107-fefe-552e-af24-856ef7810223"
+                },
+                {
+                  "group": "bottom",
+                  "id": "275e88fc-01d0-5564-929c-95b4f895b45a"
+                },
+                {
+                  "group": "left",
+                  "id": "4742aeb3-41af-54a0-909a-c7bc997770ee"
+                }
+              ]
+            },
+            "id": "c374ed69-507a-5fc8-b3d5-f5d3ca79d708",
+            "data": {
+              "type": "tm.Store",
+              "name": "Banco multilojas",
+              "description": "Produtos, pedidos e compradores de todas as lojas",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "6557753f-55b9-55d4-9202-5207ce36bddb",
+                  "title": "Vazamento de dados de compradores",
+                  "type": "Information disclosure",
+                  "severity": "High",
+                  "status": "Open",
+                  "description": "Nome, CPF, endereço e telefone de compradores de todas as lojas ficam no mesmo banco. Um acesso indevido expõe todos (LGPD).",
+                  "mitigation": "Criptografar dados pessoais; guardar só o necessário; nunca guardar cartão (o gateway tokeniza); backups criptografados.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ],
+              "storesCredentials": false
+            }
+          },
+          {
+            "position": {
+              "x": 330,
+              "y": 450
+            },
+            "size": {
+              "width": 140,
+              "height": 140
+            },
+            "attrs": {
+              "text": {
+                "text": "Painel do lojista"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 13,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "e7d6673f-9af0-5225-b3f5-ad6e25117fe3"
+                },
+                {
+                  "group": "right",
+                  "id": "70056f7d-2d02-58e3-a98a-6f18260e3474"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6f7d8c35-77c4-5f3e-9c15-8a85a9613577"
+                },
+                {
+                  "group": "left",
+                  "id": "716e00e1-cc43-564f-b142-ea0ae8e0f957"
+                }
+              ]
+            },
+            "id": "77275fe6-328d-5bf6-acb8-057d8b2c9fc8",
+            "data": {
+              "type": "tm.Process",
+              "name": "Painel do lojista",
+              "description": "Gestão de produtos, pedidos e tema",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "ee9afe3c-b53a-5117-bb61-053f0d7c0a6d",
+                  "title": "Conta do lojista sequestrada",
+                  "type": "Spoofing",
+                  "severity": "High",
+                  "status": "Open",
+                  "description": "Com senhas vazadas de outros sites, um atacante testa logins em massa e entra no painel de lojistas.",
+                  "mitigation": "MFA para lojistas; limite de tentativas de login; alerta de acesso de novo dispositivo.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                }
+              ],
+              "isWebApplication": true
+            }
+          },
+          {
+            "position": {
+              "x": 620,
+              "y": 450
+            },
+            "size": {
+              "width": 140,
+              "height": 140
+            },
+            "attrs": {
+              "text": {
+                "text": "API da plataforma"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 14,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "18955e9a-1816-5e7f-88e4-c8d9bd1f33ff"
+                },
+                {
+                  "group": "right",
+                  "id": "6e609266-2ebd-5f09-a3ee-89a8a8b6eb22"
+                },
+                {
+                  "group": "bottom",
+                  "id": "bc82cc8c-0bbe-5ed3-a374-251dae85bfe3"
+                },
+                {
+                  "group": "left",
+                  "id": "eaa7f476-ccdb-57f2-bbf5-14bb97163fcc"
+                }
+              ]
+            },
+            "id": "27ee5e92-fa23-590d-87f5-fb8e365a618c",
+            "data": {
+              "type": "tm.Process",
+              "name": "API da plataforma",
+              "description": "Usada pelo painel e pelos apps",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "359d995c-ba6a-5591-b8ce-46d47f7f715d",
+                  "title": "Lojista acessa dados de outra loja",
+                  "type": "Elevation of privilege",
+                  "severity": "High",
+                  "status": "Open",
+                  "description": "Todas as lojas ficam no mesmo banco. Se a API usa o id recebido na URL sem conferir a loja dona do token, um lojista lê ou altera pedidos e compradores de outra loja.",
+                  "mitigation": "Filtrar toda consulta pela loja do token, nunca pelo id recebido; teste automatizado que tenta acessar outra loja em cada endpoint.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                },
+                {
+                  "id": "a2cfdb2d-639b-5eb6-916e-c55da917e6b6",
+                  "title": "Raspagem de dados pela API",
+                  "type": "Denial of service",
+                  "severity": "Low",
+                  "status": "Open",
+                  "description": "Um token válido é usado para baixar dados em volume e sobrecarregar a API.",
+                  "mitigation": "Limite de requisições por token; paginação obrigatória; alerta de volume fora do padrão.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 900,
+              "y": 670
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Log de auditoria"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 15,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "b6ee9abf-8bfa-550d-87ae-80ec6dc849ba"
+                },
+                {
+                  "group": "right",
+                  "id": "f3edcd22-ca89-5086-8f97-74693a2ed293"
+                },
+                {
+                  "group": "bottom",
+                  "id": "4cfcdbd4-b0a2-5b9b-be82-f20dfd63302f"
+                },
+                {
+                  "group": "left",
+                  "id": "cb4c49db-4ac9-5297-9348-5a5cbc78d589"
+                }
+              ]
+            },
+            "id": "84f46d73-1c8f-5345-bb18-3f93c5abdae1",
+            "data": {
+              "type": "tm.Store",
+              "name": "Log de auditoria",
+              "description": "Quem fez o quê e quando",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "1d959b1c-9fd0-5a36-bae1-bcbf162974e6",
+                  "title": "Apagar rastros no log",
+                  "type": "Tampering",
+                  "severity": "Low",
+                  "status": "Mitigated",
+                  "description": "Quem invadiu tenta apagar ou editar o registro do que fez.",
+                  "mitigation": "Log só de escrita, guardado fora do banco principal, com retenção mínima de 1 ano.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                }
+              ],
+              "isALog": true
+            }
+          },
+          {
+            "position": {
+              "x": 330,
+              "y": 640
+            },
+            "size": {
+              "width": 140,
+              "height": 140
+            },
+            "attrs": {
+              "text": {
+                "text": "Painel administrativo"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 16,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "49901fa0-8817-5f0f-930f-94b02f1c16fc"
+                },
+                {
+                  "group": "right",
+                  "id": "c361dc08-618c-5e85-8fd8-c5e163b982d7"
+                },
+                {
+                  "group": "bottom",
+                  "id": "65ae4f5d-7db0-53a7-bc63-6f48a072dcc9"
+                },
+                {
+                  "group": "left",
+                  "id": "7e7d513a-8780-5954-bf95-53673c2ad193"
+                }
+              ]
+            },
+            "id": "8bb8d29c-5234-504e-a9a4-dddf762a4cf4",
+            "data": {
+              "type": "tm.Process",
+              "name": "Painel administrativo",
+              "description": "Ferramenta interna do suporte",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "f168bc4a-c45c-5fdf-a161-a20a68a0617e",
+                  "title": "Funcionário do suporte acessa qualquer loja",
+                  "type": "Elevation of privilege",
+                  "severity": "High",
+                  "status": "Open",
+                  "description": "O painel interno abre os dados de todas as lojas. Uma credencial vendida ou um funcionário mal-intencionado acessa tudo, como no caso C&M Software.",
+                  "mitigation": "Acesso por loja, com pedido e aprovação, válido por tempo limitado; MFA; tudo gravado no log de auditoria.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                },
+                {
+                  "id": "43b8ea1e-65fe-5e78-a969-b6d165805d03",
+                  "title": "Acesso interno sem registro",
+                  "type": "Repudiation",
+                  "severity": "Medium",
+                  "status": "Mitigated",
+                  "description": "Sem registro, não há como saber quem do suporte consultou os dados de uma loja.",
+                  "mitigation": "Todo acesso do painel administrativo é gravado no log de auditoria.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 14,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 17,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "navega e busca\nprodutos",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "navega e busca\nprodutos",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": []
+            },
+            "id": "7623b418-ee51-5fbb-86db-376a37fbc836",
+            "source": {
+              "cell": "1d9134b7-8e93-5614-a179-af4ef3cae35a",
+              "port": "f49ff3ac-ad36-576f-9e31-9eb4a28afff1"
+            },
+            "target": {
+              "cell": "a8d2f0d2-b3ac-5fd3-9392-db7f0a2aca1e",
+              "port": "3c7a2177-cffe-5c9c-907a-7edddc455aab"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 18,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "carrinho e\npagamento",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "carrinho e\npagamento",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": []
+            },
+            "id": "ac0c97e9-7178-5227-9dbd-3828aa413dcd",
+            "source": {
+              "cell": "a8d2f0d2-b3ac-5fd3-9392-db7f0a2aca1e",
+              "port": "43b861f4-b845-58bd-a8cd-ebfe64f9dcf0"
+            },
+            "target": {
+              "cell": "4f75188b-44fe-57a1-af6c-6095362083c5",
+              "port": "3c6ce855-aeae-50a3-a1b1-256b401d82c5"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 19,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "carrega imagens",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "carrega imagens",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": []
+            },
+            "id": "b7d88480-3117-5d34-90da-1063e50a4213",
+            "source": {
+              "cell": "a8d2f0d2-b3ac-5fd3-9392-db7f0a2aca1e",
+              "port": "77517266-df9d-554e-bf2c-91143b9fbdd5"
+            },
+            "target": {
+              "cell": "22a3557a-a588-519f-9a31-dd7d7f78af5a",
+              "port": "b928aa50-64eb-52ec-8455-87d247554f5d"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 20,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "grava o pedido",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "grava o pedido",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "SQL",
+              "threats": []
+            },
+            "id": "0d4351ae-d9e4-5dc3-9fe9-a649753925d6",
+            "source": {
+              "cell": "4f75188b-44fe-57a1-af6c-6095362083c5",
+              "port": "7b32b9d2-9c84-52d4-8a31-a67f3a806aa4"
+            },
+            "target": {
+              "cell": "c374ed69-507a-5fc8-b3d5-f5d3ca79d708",
+              "port": "68927cfa-1926-5cbc-af04-581775296d32"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 21,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "cobrança",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "cobrança",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "49372316-2357-539d-bbf6-3cfae2db166f",
+                  "title": "Dados do cartão passando pela plataforma",
+                  "type": "Information disclosure",
+                  "severity": "High",
+                  "status": "Mitigated",
+                  "description": "Se o número do cartão passar pelos servidores da plataforma, um vazamento expõe cartões de todas as lojas.",
+                  "mitigation": "O cartão é digitado num campo do próprio gateway (tokenização); a plataforma só recebe um token.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 15,
+                  "score": ""
+                }
+              ]
+            },
+            "id": "14eb821a-81eb-5be6-82fd-bb7848694033",
+            "source": {
+              "cell": "4f75188b-44fe-57a1-af6c-6095362083c5",
+              "port": "bed70b26-83b1-532f-b074-27e0f33ce747"
+            },
+            "target": {
+              "cell": "2725fc18-a4f7-5070-9a3c-df4b875dc477",
+              "port": "cc1fd86a-462c-5c24-8382-bfd53f0c172c"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 22,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "aviso: pagamento\naprovado",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "aviso: pagamento\naprovado",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": []
+            },
+            "id": "09f5302d-8a3d-5256-91e9-9650b1c9b130",
+            "source": {
+              "cell": "2725fc18-a4f7-5070-9a3c-df4b875dc477",
+              "port": "3f38f811-aa65-5a07-8822-86807f728c38"
+            },
+            "target": {
+              "cell": "12d76634-90c0-5d5d-826c-36710a99fa8b",
+              "port": "fd4250dc-c3f4-516c-b0d6-c04e0f61e329"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 23,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "atualiza o\npedido",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "atualiza o\npedido",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "SQL",
+              "threats": []
+            },
+            "id": "a7a136fe-dd44-545c-aa46-fd9c8e2f9055",
+            "source": {
+              "cell": "12d76634-90c0-5d5d-826c-36710a99fa8b",
+              "port": "861c0635-ad27-5980-9582-14dd2126270b"
+            },
+            "target": {
+              "cell": "c374ed69-507a-5fc8-b3d5-f5d3ca79d708",
+              "port": "03ad2107-fefe-552e-af24-856ef7810223"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 24,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "login, produtos\ne tema",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "login, produtos\ne tema",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": []
+            },
+            "id": "0b656649-fea8-598f-9da2-3155933bd0c1",
+            "source": {
+              "cell": "1fe4f21b-12a3-574f-98f7-0061559d00b1",
+              "port": "6f5faab3-6125-5725-9b09-eab9080406a8"
+            },
+            "target": {
+              "cell": "77275fe6-328d-5bf6-acb8-057d8b2c9fc8",
+              "port": "716e00e1-cc43-564f-b142-ea0ae8e0f957"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 25,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "upload de imagens",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "upload de imagens",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": []
+            },
+            "id": "3753d569-28b1-52f4-8c88-a72f93771b84",
+            "source": {
+              "cell": "77275fe6-328d-5bf6-acb8-057d8b2c9fc8",
+              "port": "e7d6673f-9af0-5225-b3f5-ad6e25117fe3"
+            },
+            "target": {
+              "cell": "22a3557a-a588-519f-9a31-dd7d7f78af5a",
+              "port": "8cb10794-ce5b-5676-82d4-4807976ac70a"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 26,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "chamadas\nautenticadas",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "chamadas\nautenticadas",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": []
+            },
+            "id": "76d47b13-7b2d-58cd-ae77-449b8adb9992",
+            "source": {
+              "cell": "77275fe6-328d-5bf6-acb8-057d8b2c9fc8",
+              "port": "70056f7d-2d02-58e3-a98a-6f18260e3474"
+            },
+            "target": {
+              "cell": "27ee5e92-fa23-590d-87f5-fb8e365a618c",
+              "port": "eaa7f476-ccdb-57f2-bbf5-14bb97163fcc"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 27,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "dados da loja",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "dados da loja",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "SQL",
+              "threats": []
+            },
+            "id": "722d4965-a2da-5d5f-bd52-d2e1499acf2e",
+            "source": {
+              "cell": "27ee5e92-fa23-590d-87f5-fb8e365a618c",
+              "port": "18955e9a-1816-5e7f-88e4-c8d9bd1f33ff"
+            },
+            "target": {
+              "cell": "c374ed69-507a-5fc8-b3d5-f5d3ca79d708",
+              "port": "275e88fc-01d0-5564-929c-95b4f895b45a"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 28,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "token OAuth",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "token OAuth",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": []
+            },
+            "id": "a2858a42-b78c-5f3e-beab-c05deea908ff",
+            "source": {
+              "cell": "1e0a7e0e-dbda-51df-8e32-08dd432aa19c",
+              "port": "4898e19c-cf4d-559f-847b-ae80b8d0ae53"
+            },
+            "target": {
+              "cell": "27ee5e92-fa23-590d-87f5-fb8e365a618c",
+              "port": "6e609266-2ebd-5f09-a3ee-89a8a8b6eb22"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 29,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "eventos\nsensíveis",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "eventos\nsensíveis",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": []
+            },
+            "id": "2332a41d-e5d5-5812-ad36-bf2df6db809a",
+            "source": {
+              "cell": "27ee5e92-fa23-590d-87f5-fb8e365a618c",
+              "port": "bc82cc8c-0bbe-5ed3-a374-251dae85bfe3"
+            },
+            "target": {
+              "cell": "84f46d73-1c8f-5345-bb18-3f93c5abdae1",
+              "port": "b6ee9abf-8bfa-550d-87ae-80ec6dc849ba"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 30,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "acesso interno",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "acesso interno",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": []
+            },
+            "id": "ee321407-e599-5371-b736-905b9c8cd0bd",
+            "source": {
+              "cell": "563e7a40-be77-53a6-a1c8-28ecbd73dd66",
+              "port": "b3010ed5-1a57-5666-9651-890211012762"
+            },
+            "target": {
+              "cell": "8bb8d29c-5234-504e-a9a4-dddf762a4cf4",
+              "port": "7e7d513a-8780-5954-bf95-53673c2ad193"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 31,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "consulta\nqualquer loja",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "consulta\nqualquer loja",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": []
+            },
+            "id": "a6644bdf-1fd1-50a4-b937-d1dc034b8fd8",
+            "source": {
+              "cell": "8bb8d29c-5234-504e-a9a4-dddf762a4cf4",
+              "port": "49901fa0-8817-5f0f-930f-94b02f1c16fc"
+            },
+            "target": {
+              "cell": "27ee5e92-fa23-590d-87f5-fb8e365a618c",
+              "port": "bc82cc8c-0bbe-5ed3-a374-251dae85bfe3"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 32,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "registro de acessos",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "registro de acessos",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": []
+            },
+            "id": "3c0339b7-6d64-5853-9b3c-f531e5785b62",
+            "source": {
+              "cell": "8bb8d29c-5234-504e-a9a4-dddf762a4cf4",
+              "port": "c361dc08-618c-5e85-8fd8-c5e163b982d7"
+            },
+            "target": {
+              "cell": "84f46d73-1c8f-5345-bb18-3f93c5abdae1",
+              "port": "cb4c49db-4ac9-5297-9348-5a5cbc78d589"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
