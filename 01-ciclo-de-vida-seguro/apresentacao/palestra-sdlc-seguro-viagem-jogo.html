@@ -529,6 +529,10 @@ body{background:#0b0f1c}
 #goal .obj{padding:34px 40px}
 #goal .obj .k{font-size:18px;margin-bottom:12px}
 #goal .obj p:not(.k){font-size:54px;line-height:1.15}
+
+.card.crate.key{border-color:var(--ok);background:#163a2c;box-shadow:0 0 0 3px rgba(95,224,160,.25)}
+.card.crate.key .k{color:var(--ok)}
+.card.crate .tag{font-size:15px;line-height:1.25;color:#cfe9db;margin:-2px 0 2px}
 </style>
 </head>
 <body>
@@ -786,13 +790,14 @@ body{background:#0b0f1c}
 
     <div class="scene" id="s-l4"><div class="phase">
       <div class="ask"><svg class="fig" viewBox="0 0 200 200"><use href="#f-4"/></svg><div><p class="pk">Princípio</p><p class="q">Verificar sempre</p></div></div>
-      <div class="tools t3">
-        <div class="card tool crate  r" data-r="1"><p class="k">DAST</p><h2>ZAP</h2><a class="more" href="https://www.zaproxy.org/" target="_blank" rel="noopener noreferrer">Site oficial ↗</a></div>
-        <div class="card tool crate  r" data-r="2"><p class="k">SCA · OWASP</p><h2>Dependency-Check</h2><a class="more" href="https://owasp.org/www-project-dependency-check/" target="_blank" rel="noopener noreferrer">Site oficial ↗</a></div>
-        <div class="card tool crate  r" data-r="3"><p class="k">Secret scanning</p><h2>Gitleaks</h2><a class="more" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">Repositório oficial ↗</a></div>
+      <div class="tools t4">
+        <div class="card tool crate key r" data-r="1"><p class="k">Prática · essencial</p><h2>Testes de segurança</h2><p class="tag">cada requisito com um teste que prova que ele vale</p><a class="more" href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener noreferrer">Guia da OWASP ↗</a></div>
+        <div class="card tool crate  r" data-r="2"><p class="k">DAST</p><h2>ZAP</h2><a class="more" href="https://www.zaproxy.org/" target="_blank" rel="noopener noreferrer">Site oficial ↗</a></div>
+        <div class="card tool crate  r" data-r="3"><p class="k">SCA · OWASP</p><h2>Dependency-Check</h2><a class="more" href="https://owasp.org/www-project-dependency-check/" target="_blank" rel="noopener noreferrer">Site oficial ↗</a></div>
+        <div class="card tool crate  r" data-r="4"><p class="k">Secret scanning</p><h2>Gitleaks</h2><a class="more" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">Repositório oficial ↗</a></div>
       </div>
     </div>
-      <div class="case r" data-r="4"><span>Na nossa entrega</span><b>No pipeline: um teste tenta ler a cobrança de outro cliente</b></div>
+      <div class="case r" data-r="5"><span>Na nossa entrega</span><b>No pipeline: um teste prova que ninguém lê a cobrança de outro cliente</b></div>
     </div>
 
     <div class="scene" id="s-l5"><div class="phase">
@@ -819,7 +824,7 @@ body{background:#0b0f1c}
         <div class="col"><p class="ph">1 · Requisitos</p><p class="qq">Pensar como o atacante</p><ul><li class="pick"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Abuse_Case_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">Caso de abuso <i>↗</i></a></li></ul></div>
         <div class="col"><p class="ph">2 · Design</p><p class="qq">Seguro por design</p><ul><li class="pick"><a href="https://owasp.org/www-project-threat-dragon/" target="_blank" rel="noopener noreferrer">Threat Dragon <i>↗</i></a></li><li><a href="https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats" target="_blank" rel="noopener noreferrer">STRIDE <i>↗</i></a></li><li><a href="https://github.com/mukul975/anthropic-cybersecurity-skills" target="_blank" rel="noopener noreferrer">Skill de IA <i>↗</i></a></li></ul></div>
         <div class="col"><p class="ph">3 · Implementação</p><p class="qq">Nunca confiar na entrada</p><ul><li><a href="https://owasp.org/Top10/" target="_blank" rel="noopener noreferrer">Top 10 <i>↗</i></a></li></ul></div>
-        <div class="col"><p class="ph">4 · Teste</p><p class="qq">Verificar sempre</p><ul><li><a href="https://www.zaproxy.org/" target="_blank" rel="noopener noreferrer">ZAP <i>↗</i></a></li><li class="pick"><a href="https://owasp.org/www-project-dependency-check/" target="_blank" rel="noopener noreferrer">Dependency-Check <i>↗</i></a></li><li class="pick"><a href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">Gitleaks <i>↗</i></a></li></ul></div>
+        <div class="col"><p class="ph">4 · Teste</p><p class="qq">Verificar sempre</p><ul><li class="pick"><a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener noreferrer">Testes de segurança <i>↗</i></a></li><li><a href="https://www.zaproxy.org/" target="_blank" rel="noopener noreferrer">ZAP <i>↗</i></a></li><li class="pick"><a href="https://owasp.org/www-project-dependency-check/" target="_blank" rel="noopener noreferrer">Dependency-Check <i>↗</i></a></li><li class="pick"><a href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">Gitleaks <i>↗</i></a></li></ul></div>
         <div class="col"><p class="ph">5 · Deploy</p><p class="qq">Ver para proteger</p><ul><li><a href="https://cyclonedx.org/" target="_blank" rel="noopener noreferrer">CycloneDX <i>↗</i></a></li><li><a href="https://dependencytrack.org/" target="_blank" rel="noopener noreferrer">Dependency-Track <i>↗</i></a></li><li><a href="https://coreruleset.org/" target="_blank" rel="noopener noreferrer">Core Rule Set <i>↗</i></a></li></ul></div>
       </div>
       <p class="fine">Tudo o que leva o nome OWASP é gratuito e aberto.</p>
@@ -898,22 +903,23 @@ body{background:#0b0f1c}
 
     {sail:4,st:4,scene:'l4',rev:0,who:'duda',text:'O que escapou até aqui?'},
     {rev:0,who:'duda',text:'O que escapou até aqui?'},
-    {rev:1,bag:6,who:'duda',text:'O que escapou até aqui?'},
+    {rev:1,bag:6,who:'duda',text:'Cada requisito, um teste que prova'},
     {rev:2,bag:7,who:'duda',text:'O que escapou até aqui?'},
     {rev:3,bag:8,who:'duda',text:'O que escapou até aqui?'},
-    {rev:4,who:'duda',text:'Na nossa entrega'},
+    {rev:4,bag:9,who:'duda',text:'O que escapou até aqui?'},
+    {rev:5,who:'duda',text:'Na nossa entrega'},
 
     {sail:5,st:5,scene:'l5',rev:0,who:'duda',text:'Se algo der errado, em quanto tempo sabemos?'},
     {rev:0,who:'duda',text:'Se algo der errado, em quanto tempo sabemos?'},
-    {rev:1,bag:9,who:'duda',text:'Se algo der errado, em quanto tempo sabemos?'},
-    {rev:2,bag:10,who:'duda',text:'Se algo der errado, em quanto tempo sabemos?'},
-    {rev:3,bag:11,who:'duda',text:'Se algo der errado, em quanto tempo sabemos?'},
+    {rev:1,bag:10,who:'duda',text:'Se algo der errado, em quanto tempo sabemos?'},
+    {rev:2,bag:11,who:'duda',text:'Se algo der errado, em quanto tempo sabemos?'},
+    {rev:3,bag:12,who:'duda',text:'Se algo der errado, em quanto tempo sabemos?'},
     {rev:4,who:'duda',text:'Na nossa entrega'},
     {who:'inv',text:'Sem vigia, quem avisa sou eu.'},
 
     {sail:6,st:6,scene:'samm',rev:0,who:'duda',text:'Terra à vista'},
     {rev:0,who:'duda',text:'Por onde o time começa?'},
-    {rev:1,bag:12,who:'duda',text:'Um mapa para evoluir: OWASP SAMM'},
+    {rev:1,bag:13,who:'duda',text:'Um mapa para evoluir: OWASP SAMM'},
     {rev:2,who:'duda',text:'Um nível de cada vez'},
 
     {scene:'bag',rev:0,who:'duda',text:'O tesouro: o que vocês levam'},
