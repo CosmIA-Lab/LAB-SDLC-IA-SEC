@@ -533,6 +533,57 @@ body{background:#0b0f1c}
 .card.crate.key{border-color:var(--ok);background:#163a2c;box-shadow:0 0 0 3px rgba(95,224,160,.25)}
 .card.crate.key .k{color:var(--ok)}
 .card.crate .tag{font-size:15px;line-height:1.25;color:#cfe9db;margin:-2px 0 2px}
+
+/* guia: como ler um modelo de ameaças */
+#guide{position:absolute;inset:0;z-index:19;overflow:hidden;background:linear-gradient(#070b24 0%,#121d52 55%,#2b3a86 100%);opacity:0;pointer-events:none;transition:opacity .5s ease}
+#guide.on{opacity:1;pointer-events:auto}
+#guide .star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;animation:twinkle 3.5s ease-in-out infinite}
+#guide .hd{position:absolute;left:70px;top:34px}
+#guide .hd .label{color:#cfd8ff;font-weight:700;font-size:18px}
+#guide .hd .title{color:#fff;font-size:52px;margin-top:4px;text-shadow:4px 0 #1a2238,-4px 0 #1a2238,0 4px #1a2238,0 -4px #1a2238,0 8px 0 #1a2238}
+#guide .gdp{opacity:0;transform:translateY(22px);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+#guide .gdp.on{opacity:1;transform:none}
+#guide .els{position:absolute;left:70px;right:70px;top:168px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+#guide .el{background:#fff;border:5px solid #1a2238;border-radius:18px;box-shadow:0 6px 0 #0b0f1c;padding:10px 12px 14px;text-align:center;color:#1a2238}
+#guide .el svg{width:100%;height:100px;display:block}
+#guide .el svg text{font-family:var(--f-body);font-size:20px;font-weight:700;fill:#1a2238}
+#guide .el b{display:block;font-family:var(--f-display);font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
+#guide .el span{display:block;font-size:18px;color:#3d4fc4;font-weight:700;margin-top:4px}
+#guide .el em{display:block;font-style:normal;font-size:14px;color:#5d6377;margin-top:6px}
+#guide .row2{position:absolute;left:70px;right:70px;top:470px;display:grid;grid-template-columns:330px 1fr 470px;gap:16px}
+#guide .k{font-family:var(--f-mono);font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--accent);margin-bottom:10px}
+#guide .leg,#guide .card-anat,#guide .stride{background:#1f2742;border:4px solid #0b0f1c;border-radius:18px;box-shadow:0 6px 0 #0b0f1c;padding:16px 18px}
+#guide .lg{display:flex;align-items:center;gap:14px;margin-top:6px}
+#guide .lg svg{width:70px;height:70px;flex:none}
+#guide .lg b{display:block;font-family:var(--f-display);font-size:24px;font-weight:800;color:#fff} #guide .lg p{font-size:17px;color:var(--dim)}
+#guide .red{color:#ff6b6b !important}
+#guide .tdcard{background:#fff;border:1px solid #d9dce5;border-radius:6px;padding:14px 18px;color:#1a2238;font-family:Arial,Helvetica,sans-serif}
+#guide .tdcard .tt{color:#dc3545;font-size:21px;line-height:1.25}
+#guide .tdcard .ty{font-size:19px;margin-top:4px}
+#guide .tdcard .ic{display:flex;align-items:center;gap:8px;margin-top:8px}
+#guide .tri{font-style:normal;color:#dc3545;font-size:20px}
+#guide .dot{display:inline-block;width:20px;height:20px;border-radius:50%;background:#dc3545;vertical-align:middle}
+#guide .dot.sm{width:14px;height:14px}
+#guide .tdcard .ic span{margin-left:auto;background:#a8a29e;color:#fff;font-size:13px;font-weight:700;border-radius:4px;padding:2px 8px}
+#guide .callouts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:12px;font-size:17px;color:#e8ecf8}
+#guide .callouts b{color:var(--accent);margin-right:6px}
+#guide .sg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#guide .sg div{display:grid;grid-template-columns:40px 1fr;align-items:center;column-gap:10px;background:#141a36;border-radius:10px;padding:6px 10px}
+#guide .sg i{grid-row:span 2;font-style:normal;font-family:var(--f-display);font-size:28px;font-weight:800;color:#1a2238;background:var(--accent);border-radius:8px;text-align:center;line-height:40px}
+#guide .sg b{font-size:17px;color:#fff;line-height:1.1} #guide .sg span{font-size:14px;color:var(--dim)}
+#guide .tdgo{position:absolute;left:70px;bottom:44px;font-family:var(--f-display);font-size:26px;font-weight:800;color:#1a2238;text-decoration:none;background:var(--ok);border:5px solid #0b0f1c;border-radius:16px;box-shadow:0 6px 0 #0b0f1c;padding:10px 24px}
+#guide .tdgo:not(.on){pointer-events:none}
+@media (prefers-reduced-motion:reduce){#guide .gdp{transition:none}#guide .star{animation:none}}
+
+#guide .row2{transition:opacity .35s ease}
+#guide.mkon .row2{opacity:0;pointer-events:none}
+#guide .mk{position:absolute;left:70px;right:70px;top:470px;background:#1f2742;border:4px solid #0b0f1c;border-radius:18px;box-shadow:0 6px 0 #0b0f1c;padding:16px 20px}
+#guide .mkg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#guide .mkg div{background:#fff;border-radius:14px;padding:14px 16px;color:#1a2238}
+#guide .mkg .btn{font-family:Arial,Helvetica,sans-serif;font-size:19px;color:#dc3545;margin-bottom:8px}
+#guide .mkg b{display:block;font-family:var(--f-display);font-size:22px;font-weight:800;letter-spacing:-.02em}
+#guide .mkg span{display:block;font-size:16px;color:#4a5578;margin-top:6px;line-height:1.3}
+#guide .ficha{margin-top:14px;font-size:18px;color:#e8ecf8} #guide .ficha b{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -646,6 +697,12 @@ body{background:#0b0f1c}
 <g font-family="JetBrains Mono,monospace" font-weight="800" font-size="40" text-anchor="middle" fill="#1a2238"><text x="200" y="118" fill="#d9463e">N</text><text x="200" y="312">S</text><text x="302" y="214">L</text><text x="98" y="214">O</text></g>
 <g class="needle"><path d="M200 130L222 200H178z" fill="#d9463e" stroke="#1a2238" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M200 270L178 200h44z" fill="#f6f8fd" stroke="#1a2238" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g>
 <circle cx="200" cy="200" r="14" fill="#ffcf5a" stroke="#1a2238" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="hd"><p class="label">O norte</p><p class="title">O que norteia esta conversa?</p></div><div class="body"><div class="obj gp" data-g="1"><p class="k">Objetivo</p><p>Construir uma <b>mentalidade de segurança</b> no desenvolvimento de software.</p></div></div></div>
+  <div id="guide"><i class="star" style="left:347px;top:438px;animation-delay:-2.8s"></i><i class="star" style="left:1310px;top:298px;animation-delay:-1.9s"></i><i class="star" style="left:452px;top:821px;animation-delay:-1.9s"></i><i class="star" style="left:1059px;top:197px;animation-delay:-2.0s"></i><i class="star" style="left:493px;top:817px;animation-delay:-0.0s"></i><i class="star" style="left:769px;top:609px;animation-delay:-1.7s"></i><i class="star" style="left:306px;top:822px;animation-delay:-3.0s"></i><i class="star" style="left:486px;top:720px;animation-delay:-0.2s"></i><i class="star" style="left:1522px;top:799px;animation-delay:-3.5s"></i><i class="star" style="left:1271px;top:462px;animation-delay:-0.1s"></i><i class="star" style="left:683px;top:563px;animation-delay:-2.0s"></i><i class="star" style="left:247px;top:674px;animation-delay:-3.8s"></i><i class="star" style="left:764px;top:33px;animation-delay:-0.6s"></i><i class="star" style="left:191px;top:137px;animation-delay:-3.2s"></i><i class="star" style="left:50px;top:474px;animation-delay:-0.6s"></i><i class="star" style="left:1501px;top:361px;animation-delay:-1.6s"></i><i class="star" style="left:319px;top:201px;animation-delay:-2.7s"></i><i class="star" style="left:972px;top:849px;animation-delay:-0.9s"></i><i class="star" style="left:414px;top:223px;animation-delay:-2.7s"></i><i class="star" style="left:1357px;top:782px;animation-delay:-3.8s"></i><i class="star" style="left:1199px;top:757px;animation-delay:-0.3s"></i><i class="star" style="left:1157px;top:497px;animation-delay:-2.2s"></i><i class="star" style="left:804px;top:215px;animation-delay:-1.4s"></i><i class="star" style="left:309px;top:558px;animation-delay:-1.6s"></i><i class="star" style="left:757px;top:472px;animation-delay:-2.0s"></i><i class="star" style="left:661px;top:506px;animation-delay:-1.5s"></i><i class="star" style="left:64px;top:864px;animation-delay:-0.4s"></i><i class="star" style="left:1480px;top:743px;animation-delay:-4.0s"></i><i class="star" style="left:1025px;top:12px;animation-delay:-2.0s"></i><i class="star" style="left:1137px;top:623px;animation-delay:-3.0s"></i><i class="star" style="left:464px;top:595px;animation-delay:-2.4s"></i><i class="star" style="left:1149px;top:647px;animation-delay:-0.5s"></i><i class="star" style="left:1381px;top:184px;animation-delay:-2.5s"></i><i class="star" style="left:690px;top:364px;animation-delay:-3.0s"></i><i class="star" style="left:637px;top:261px;animation-delay:-0.4s"></i><i class="star" style="left:144px;top:843px;animation-delay:-0.7s"></i><i class="star" style="left:888px;top:393px;animation-delay:-0.6s"></i><i class="star" style="left:85px;top:702px;animation-delay:-2.1s"></i><i class="star" style="left:1357px;top:257px;animation-delay:-1.6s"></i><i class="star" style="left:344px;top:769px;animation-delay:-2.4s"></i><i class="star" style="left:719px;top:512px;animation-delay:-2.0s"></i><i class="star" style="left:1375px;top:263px;animation-delay:-3.7s"></i><i class="star" style="left:513px;top:176px;animation-delay:-2.2s"></i><i class="star" style="left:909px;top:834px;animation-delay:-1.6s"></i><i class="star" style="left:1528px;top:504px;animation-delay:-0.2s"></i><i class="star" style="left:599px;top:63px;animation-delay:-3.4s"></i><i class="star" style="left:1358px;top:306px;animation-delay:-0.1s"></i><i class="star" style="left:519px;top:184px;animation-delay:-1.6s"></i><i class="star" style="left:702px;top:670px;animation-delay:-3.6s"></i><i class="star" style="left:319px;top:773px;animation-delay:-2.9s"></i><div class="hd"><p class="label">Antes da demonstração</p><p class="title">Como ler um modelo de ameaças</p></div><div class="els"><div class="el gdp" data-gd="1"><svg viewBox="0 0 200 130"><rect x="20" y="30" width="160" height="70" fill="#fff" stroke="#1a2238" stroke-width="3"/><text x="100" y="72" text-anchor="middle">Lojista</text></svg><b>Ator</b><span>quem está de fora</span><em>Na VendaJá: Comprador, Gateway</em></div><div class="el gdp" data-gd="2"><svg viewBox="0 0 200 130"><circle cx="100" cy="65" r="56" fill="#fff" stroke="#1a2238" stroke-width="3"/><text x="100" y="71" text-anchor="middle">API</text></svg><b>Processo</b><span>o que executa</span><em>Na VendaJá: Checkout, API</em></div><div class="el gdp" data-gd="3"><svg viewBox="0 0 200 130"><path d="M15 35H185M15 95H185" stroke="#1a2238" stroke-width="3"/><text x="100" y="71" text-anchor="middle">Banco</text></svg><b>Armazenamento</b><span>onde o dado fica</span><em>Na VendaJá: Banco, Log</em></div><div class="el gdp" data-gd="4"><svg viewBox="0 0 200 130"><path d="M15 65H172" stroke="#1a2238" stroke-width="3"/><path d="M170 55l16 10l-16 10z" fill="#1a2238"/><rect x="62" y="52" width="76" height="26" fill="#fff"/><text x="100" y="71" text-anchor="middle">pedido</text></svg><b>Fluxo de dados</b><span>o dado em movimento</span><em>Na VendaJá: “cobrança”, “token”</em></div><div class="el gdp" data-gd="5"><svg viewBox="0 0 200 130"><rect x="20" y="20" width="160" height="90" rx="10" fill="none" stroke="#1a2238" stroke-width="3" stroke-dasharray="10 8"/><text x="100" y="71" text-anchor="middle">nuvem</text></svg><b>Fronteira de confiança</b><span>onde a confiança muda</span><em>Na VendaJá: internet → plataforma</em></div></div><div class="row2"><div class="leg gdp" data-gd="6"><p class="k">As cores</p><div class="lg"><svg viewBox="0 0 120 120"><rect width="120" height="120" rx="22" fill="#fff"/><circle cx="60" cy="60" r="46" fill="#fff" stroke="#e23b3b" stroke-width="5"/></svg><p><b class="red">Vermelho</b>tem ameaça aberta</p></div><div class="lg"><svg viewBox="0 0 120 120"><rect width="120" height="120" rx="22" fill="#fff"/><circle cx="60" cy="60" r="46" fill="#fff" stroke="#1a2238" stroke-width="3"/></svg><p><b>Preto</b>sem ameaça aberta</p></div></div><div class="card-anat gdp" data-gd="7"><p class="k">Cada ameaça</p><div class="tdcard"><p class="tt">#10 Lojista acessa dados de outra loja</p><p class="ty">Elevation of privilege</p><p class="ic"><i class="tri">▲</i><i class="dot"></i><span>STRIDE</span></p></div>
+<ul class="callouts"><li><b>#10</b> número e título</li><li><b>Elevation…</b> o tipo STRIDE</li><li><b class="red">▲</b> situação: aberta</li><li><b><i class="dot sm"></i></b> gravidade: alta</li></ul></div><div class="stride gdp" data-gd="8"><p class="k">STRIDE: as seis perguntas</p><div class="sg"><div><i>S</i><b>Falsificação</b><span>fingir ser outro</span></div><div><i>T</i><b>Adulteração</b><span>alterar dados</span></div><div><i>R</i><b>Repúdio</b><span>negar o que fez</span></div><div><i>I</i><b>Vazamento</b><span>expor dados</span></div><div><i>D</i><b>Negação de serviço</b><span>derrubar</span></div><div><i>E</i><b>Elevação de privilégio</b><span>ganhar acesso a mais</span></div></div></div></div><div class="mk gdp" data-gd="9"><p class="k">Três jeitos de criar uma ameaça</p><div class="mkg">
+<div><p class="btn">+ Nova Ameaça</p><b>Em branco</b><span>Você escreve tudo.</span></div>
+<div><p class="btn">+ Nova Ameaça por Tipo</p><b>Uma ficha por letra STRIDE</b><span>Só as letras que cabem na peça. No Gateway (ator): Falsificação e Repúdio.</span></div>
+<div><p class="btn">+ Nova Ameaça por Contexto</p><b>Sugestões prontas</b><span>Vêm com descrição e mitigação, a partir das propriedades. No Receptor de webhooks: “varredura de vulnerabilidades”.</span></div>
+</div><p class="ficha">Na ficha: <b>título</b>, <b>tipo STRIDE</b>, <b>situação</b>, <b>gravidade</b>, <b>descrição</b> e <b>mitigação</b> → <b>Aplicar</b></p></div><a class="tdgo gdp" data-gd="10" href="https://www.threatdragon.com/" target="_blank" rel="noopener noreferrer">Abrir o Threat Dragon ↗</a></div>
   <div id="zoom"><i class="star" style="left:788px;top:661px;animation-delay:-3.2s"></i><i class="star" style="left:1285px;top:451px;animation-delay:-0.2s"></i><i class="star" style="left:1295px;top:518px;animation-delay:-3.0s"></i><i class="star" style="left:655px;top:440px;animation-delay:-3.8s"></i><i class="star" style="left:866px;top:481px;animation-delay:-0.1s"></i><i class="star" style="left:457px;top:558px;animation-delay:-1.1s"></i><i class="star" style="left:1218px;top:83px;animation-delay:-3.2s"></i><i class="star" style="left:469px;top:446px;animation-delay:-0.5s"></i><i class="star" style="left:67px;top:343px;animation-delay:-1.5s"></i><i class="star" style="left:1154px;top:819px;animation-delay:-3.5s"></i><i class="star" style="left:258px;top:485px;animation-delay:-2.8s"></i><i class="star" style="left:1508px;top:688px;animation-delay:-3.4s"></i><i class="star" style="left:1095px;top:821px;animation-delay:-1.5s"></i><i class="star" style="left:232px;top:761px;animation-delay:-1.3s"></i><i class="star" style="left:1099px;top:115px;animation-delay:-3.2s"></i><i class="star" style="left:1477px;top:15px;animation-delay:-1.9s"></i><i class="star" style="left:493px;top:802px;animation-delay:-1.6s"></i><i class="star" style="left:1089px;top:104px;animation-delay:-2.3s"></i><i class="star" style="left:1360px;top:394px;animation-delay:-0.7s"></i><i class="star" style="left:58px;top:359px;animation-delay:-3.4s"></i><i class="star" style="left:258px;top:36px;animation-delay:-3.4s"></i><i class="star" style="left:1389px;top:503px;animation-delay:-3.3s"></i><i class="star" style="left:592px;top:602px;animation-delay:-1.2s"></i><i class="star" style="left:191px;top:47px;animation-delay:-4.0s"></i><i class="star" style="left:1164px;top:533px;animation-delay:-2.1s"></i><i class="star" style="left:498px;top:119px;animation-delay:-2.2s"></i><i class="star" style="left:214px;top:576px;animation-delay:-0.2s"></i><i class="star" style="left:674px;top:587px;animation-delay:-0.7s"></i><i class="star" style="left:168px;top:257px;animation-delay:-4.0s"></i><i class="star" style="left:1332px;top:265px;animation-delay:-1.8s"></i><i class="star" style="left:1443px;top:781px;animation-delay:-3.8s"></i><i class="star" style="left:527px;top:386px;animation-delay:-2.4s"></i><i class="star" style="left:727px;top:579px;animation-delay:-1.7s"></i><i class="star" style="left:180px;top:394px;animation-delay:-2.0s"></i><i class="star" style="left:855px;top:873px;animation-delay:-3.0s"></i><i class="star" style="left:338px;top:435px;animation-delay:-2.8s"></i><i class="star" style="left:1558px;top:603px;animation-delay:-2.7s"></i><i class="star" style="left:1069px;top:712px;animation-delay:-1.9s"></i><i class="star" style="left:1326px;top:420px;animation-delay:-3.6s"></i><i class="star" style="left:315px;top:176px;animation-delay:-0.4s"></i><i class="star" style="left:1542px;top:505px;animation-delay:-3.7s"></i><i class="star" style="left:1069px;top:463px;animation-delay:-2.3s"></i><i class="star" style="left:391px;top:149px;animation-delay:-1.1s"></i><i class="star" style="left:417px;top:160px;animation-delay:-2.3s"></i><i class="star" style="left:654px;top:247px;animation-delay:-3.4s"></i><i class="star" style="left:1111px;top:808px;animation-delay:-1.2s"></i><i class="star" style="left:1454px;top:433px;animation-delay:-2.4s"></i><i class="star" style="left:1207px;top:608px;animation-delay:-3.9s"></i><i class="star" style="left:455px;top:324px;animation-delay:-0.1s"></i><i class="star" style="left:991px;top:833px;animation-delay:-1.5s"></i><i class="star" style="left:362px;top:593px;animation-delay:-1.4s"></i><i class="star" style="left:669px;top:504px;animation-delay:-3.1s"></i><i class="star" style="left:304px;top:438px;animation-delay:-4.0s"></i><i class="star" style="left:992px;top:728px;animation-delay:-2.4s"></i><i class="star" style="left:968px;top:604px;animation-delay:-3.3s"></i><i class="star" style="left:1346px;top:580px;animation-delay:-0.1s"></i><i class="star" style="left:1486px;top:84px;animation-delay:-3.4s"></i><i class="star" style="left:829px;top:811px;animation-delay:-2.9s"></i><i class="star" style="left:103px;top:488px;animation-delay:-3.6s"></i><i class="star" style="left:490px;top:673px;animation-delay:-2.9s"></i><div class="who"><svg viewBox="0 0 100 100"><use href="#c-duda"/></svg></div><p class="tag">Capitã Ana</p><div class="hd"><p class="label">Antes de zarpar</p><p class="title">Por que isso importa?</p></div><div class="pts"><div class="zp" data-z="1"><i>1</i><p><b>Todo software é alvo</b></p></div><div class="zp" data-z="2"><i>2</i><p><b>Com IA, qualquer um pode atacar</b></p></div><div class="zp" data-z="3"><i>3</i><p><b>Incidente custa caro</b></p></div><div class="zp" data-z="4"><i>4</i><p><b>Segurança no fim chega tarde</b></p></div></div></div>
   <div id="nav"><button id="bprev" type="button" aria-label="Voltar">◀</button><button id="bnext" type="button">Avançar ▶</button></div>
   <div id="hud">
@@ -882,6 +939,17 @@ body{background:#0b0f1c}
     {rev:1,who:'duda',text:'Onde a confiança muda?'},
     {rev:2,who:'inv',text:'O que pode dar errado? Eu sei.'},
     {rev:3,who:'duda',text:'Para cada ameaça, uma resposta'},
+    {guide:true,gd:0,who:'duda',text:'Como ler um modelo de ameaças'},
+    {guide:true,gd:1,who:'duda',text:'Ator: quem está de fora'},
+    {guide:true,gd:2,who:'duda',text:'Processo: o que executa'},
+    {guide:true,gd:3,who:'duda',text:'Armazenamento: onde o dado fica'},
+    {guide:true,gd:4,who:'duda',text:'Fluxo: o dado em movimento'},
+    {guide:true,gd:5,who:'duda',text:'Fronteira: onde a confiança muda'},
+    {guide:true,gd:6,who:'duda',text:'Vermelho: ameaça aberta'},
+    {guide:true,gd:7,who:'duda',text:'Cada ameaça tem tipo, gravidade e situação'},
+    {guide:true,gd:8,who:'duda',text:'STRIDE: seis perguntas para cada peça'},
+    {guide:true,gd:9,who:'duda',text:'Três jeitos de criar uma ameaça'},
+    {guide:true,gd:10,who:'duda',text:'Agora, ao vivo: VendaJá'},
 
     {sail:3,st:3,scene:'l3',rev:0,who:'duda',text:'Esta mudança abre uma brecha?'},
     {rev:0,who:'duda',text:'Esta mudança abre uma brecha?'},
@@ -935,6 +1003,9 @@ body{background:#0b0f1c}
     document.getElementById('goal').classList.toggle('on',!!b.goal);
     q('.gp').forEach(function(e){e.classList.toggle('on',!!b.goal&&+e.dataset.g<=b.g)});
     document.getElementById('defn').classList.toggle('on',!!b.defn);
+    document.getElementById('guide').classList.toggle('on',!!b.guide);
+    q('.gdp').forEach(function(e){e.classList.toggle('on',!!b.guide&&+e.dataset.gd<=b.gd)});
+    document.getElementById('guide').classList.toggle('mkon',!!b.guide&&b.gd>=9);
     q('.dp').forEach(function(e){e.classList.toggle('on',!!b.defn&&+e.dataset.d<=b.d)});
     if(b.sail){var sp=SAIL[b.sail-1];
       document.getElementById('saillab').textContent=sp[0]; document.getElementById('sailname').textContent=sp[1];
@@ -1018,9 +1089,9 @@ body{background:#0b0f1c}
     if(b.who==='prz')grumble(t+0.05);
     if(b.sail&&b.sail!==p.sail){ wave(t,3.2,0.5); bell(t+0.9,660); bell(t+1.45,660) }       // travessia: onda grande e dois toques de sino
     else if(b.arrive&&!p.arrive){ wave(t,3.5,0.4); bell(t+1.2,523) }
-    else if((b.defn&&!p.defn)||(b.zoom&&!p.zoom)||(b.goal&&!p.goal)){ attn(t) }             // abre uma tela de ênfase
+    else if((b.defn&&!p.defn)||(b.zoom&&!p.zoom)||(b.goal&&!p.goal)||(b.guide&&!p.guide)){ attn(t) }             // abre uma tela de ênfase
     else if(b.goal&&b.g===1){ chime(t) }                                                    // o objetivo
-    else if((b.zoom&&b.z!==p.z)||(b.defn&&b.d!==p.d)||(b.goal&&b.g!==p.g)){ pop(t) }        // cada ponto que entra
+    else if((b.zoom&&b.z!==p.z)||(b.defn&&b.d!==p.d)||(b.goal&&b.g!==p.g)||(b.guide&&b.gd!==p.gd)){ pop(t) }        // cada ponto que entra
     else if(caso){ ding(t) }                                                                // a faixa "Na nossa entrega"
     else if(b.pick&&!p.pick){ chime(t) }                                                    // as três práticas para começar
     else if(b.go){ bell(t,784); bell(t+0.35,988) }
